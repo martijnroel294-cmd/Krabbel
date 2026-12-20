@@ -1,0 +1,6 @@
+node_modules/
+www/peerjs.min.js
+ios/App/App/public/
+ios/App/Pods/
+build/
+.DS_Store

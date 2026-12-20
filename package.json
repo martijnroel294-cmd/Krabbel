@@ -1,0 +1,28 @@
+{
+  "name": "krabbel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Krabbel: tekenen en raden met vrienden",
+  "scripts": {
+    "vendor": "node scripts/vendor.js",
+    "test": "python3 tests/test_krabbel.py www",
+    "screenshots": "python3 tests/test_krabbel.py www --screenshots appstore/screenshots",
+    "assets": "npx @capacitor/assets generate --ios --iconBackgroundColor '#0f0b1a' --splashBackgroundColor '#0f0b1a'",
+    "ios:sync": "npm run vendor && npx cap sync ios",
+    "ios:open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "latest",
+    "@capacitor/ios": "latest",
+    "@capacitor/haptics": "latest",
+    "@capacitor/share": "latest",
+    "@capacitor/filesystem": "latest",
+    "@capacitor-community/keep-awake": "latest",
+    "cordova-plugin-purchase": "^13.0.0",
+    "peerjs": "1.5.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest",
+    "@capacitor/assets": "latest"
+  }
+}

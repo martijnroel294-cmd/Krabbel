@@ -1,0 +1,12 @@
+{
+  "appId": "nl.krabbel.app",
+  "appName": "Krabbel",
+  "webDir": "www",
+  "backgroundColor": "#0f0b1a",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0f0b1a",
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}
