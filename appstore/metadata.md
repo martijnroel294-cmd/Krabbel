@@ -1,6 +1,6 @@
 # App Store Connect: alles om in te vullen
 
-Kopieer dit naar App Store Connect (Mijn apps > Krabbel). Vervang `GEBRUIKER` door je GitHub-gebruikersnaam.
+Kopieer dit naar App Store Connect (Mijn apps > Krabbel). De webversie staat op https://martijnroel294-cmd.github.io/Krabbel/
 
 ## App-informatie
 - **Naam** (max. 30): `Krabbel: teken en raad`
@@ -49,9 +49,9 @@ tekenen,raden,partygame,vrienden,spelletje,groepsspel,feestspel,woorden,tekenspe
 ```
 Gebruik geen merknamen van andere spellen in trefwoorden of beschrijving; dat verbiedt Apple.
 
-- **Support-URL:** `https://GEBRUIKER.github.io/krabbel/support.html`
-- **Privacybeleid-URL:** `https://GEBRUIKER.github.io/krabbel/privacy.html`
-- **Marketing-URL:** leeg laten of `https://GEBRUIKER.github.io/krabbel/`
+- **Support-URL:** `https://martijnroel294-cmd.github.io/Krabbel/support.html`
+- **Privacybeleid-URL:** `https://martijnroel294-cmd.github.io/Krabbel/privacy.html`
+- **Marketing-URL:** leeg laten of `https://martijnroel294-cmd.github.io/Krabbel/`
 
 ## Screenshots
 In `appstore/screenshots/` staan 5 screenshots van 1320 × 2868 (het formaat voor 6,9-inch iPhones). Upload ze in deze volgorde. Kleinere iPhone-formaten maakt App Store Connect zelf.

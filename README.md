@@ -2,16 +2,18 @@
 
 Tekenen en raden met vrienden. Iedereen speelt op de eigen telefoon met een kamercode, of samen op één telefoon.
 
-- Woordpakketten: Normaal (444, gratis), Pittig (326) en 18+ (310) als in-app-aankoop, plus eigen woorden.
+**Speel nu:** https://martijnroel294-cmd.github.io/Krabbel/
+Open de link op je telefoon en zet hem op je beginscherm (iPhone: Safari > Deel > Zet op beginscherm; Android: Chrome > App installeren).
+
+- Woordpakketten: Normaal (444), Pittig (326) en 18+ (310), plus eigen woorden. In de webversie zijn alle pakketten open; in de iPhone-app zijn Pittig en 18+ in-app-aankopen.
 - 1 tot 3 beurten per speler, 45 tot 90 seconden per beurt, punten en eindtitels.
 - Melden, blokkeren, spelers verwijderen en een scheldwoordfilter.
-- Trillen, code delen en tekening bewaren in de iPhone-app.
 
 ## Mappen
-- `www/` het spel (ook de webversie op GitHub Pages)
+- `www/` het spel (webversie, en straks de inhoud van de iPhone-app)
 - `appstore/` teksten en screenshots voor App Store Connect
 - `assets/` app-icoon en opstartscherm
 - `tests/` automatische tests
 
 ## Naar de App Store
-Open deze map op een Mac in Claude Code en zeg: **"Voer CLAUDE.md uit."**
+Open deze repo op een Mac in Claude Code en zeg: **"Voer CLAUDE.md uit."**

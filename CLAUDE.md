@@ -35,10 +35,8 @@ De native koppelingen in `index.html` gebruiken `window.Capacitor.Plugins` (Hapt
 - `npm test` (gebruik zo nodig `--chrome` met het pad naar Chrome). Alles moet OK zijn.
 
 ### 3. Webversie online (GitHub Pages)
-- `git init -b main && git add . && git commit -m "Krabbel"`
-- `gh repo create krabbel --public --source=. --push` (naam bezet: `krabbel-spel`)
-- `gh api -X POST repos/{owner}/{repo}/pages -f build_type=workflow` (bestaat al: `-X PUT`)
-- Wacht op de workflow (`gh run watch`) en controleer dat `…/privacy.html` en `…/support.html` laden. Vul de echte URL's in `appstore/metadata.md` in.
+- Staat al live op **https://martijnroel294-cmd.github.io/Krabbel/** (repo `martijnroel294-cmd/Krabbel`).
+- Hoe het werkt: de workflow `.github/workflows/pages.yml` zet bij elke push naar `main` (wijziging in `www/`) de map `www` op de branch `gh-pages`, en GitHub Pages publiceert die branch. Controleer na een push met `gh run list` dat "Webversie naar GitHub Pages" en daarna "pages build and deployment" slagen.
 
 ### 4. iPhone-project maken
 - `npx cap add ios --packagemanager CocoaPods` (CocoaPods is nodig omdat cordova-plugin-purchase een Cordova-plugin is; Capacitor ondersteunt Cordova-plugins niet via Swift Package Manager). Als je Capacitor-versie de vlag niet kent, laat hem weg.
