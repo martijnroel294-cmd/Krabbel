@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kerstbingo</title>
+<meta name="description" content="Kerstbingo: speel met de hele familie op je eigen telefoon. Streep af wat er tijdens kerst gebeurt, van een omgevallen glas tot opa die in slaap valt.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#FFF6E6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kerstbingo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* Kerstbingo: kerstvariant van de Krabbel-huisstijl (papier, inktlijnen, Erica One + Outfit). */
+@font-face{font-family:"Erica One";src:url(../fonts/erica-one.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Outfit";font-weight:400 600;src:url(../fonts/outfit-regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Outfit";font-weight:700 900;src:url(../fonts/outfit-bold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Krabbelhand";src:url(../fonts/hand.ttf) format("truetype");font-display:swap}
+:root{
+  --paper:#FFF6E6;--dots:#EADBC0;--card:#FFFDF8;--ink:#1D1B1A;--mut:#6B6257;--rule:#E6D6B9;
+  --red:#D7263D;--green:#1E7A50;--gold:#F2B632;--pine-soft:#D5EEDF;--red-soft:#FADADD;--gold-soft:#FCEBB8;--snow:#EEF4F8;
+  --disp:"Erica One","Arial Black",system-ui,sans-serif;--body:"Outfit",system-ui,-apple-system,sans-serif;--hand:"Krabbelhand","Comic Sans MS",cursive;
+  --line:3px solid var(--ink);color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+body{margin:0;color:var(--ink);font:500 17px/1.45 var(--body);background:var(--paper) radial-gradient(var(--dots) 1.3px,transparent 1.7px) 0 0/22px 22px;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);-webkit-user-select:none;user-select:none;overflow-x:clip}
+input{-webkit-user-select:text;user-select:text}
+main{max-width:540px;margin:0 auto;padding:14px 14px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.brand{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;column-gap:8px;margin:6px 2px 4px}
+.logo{position:relative;font:400 40px/1 var(--disp);margin:0;color:var(--green);text-shadow:3px 3px 0 var(--gold)}
+.logo b{font-weight:400;color:var(--red)}
+.logo svg{position:absolute;left:0;bottom:-13px;width:100%;height:16px}
+.tagline{font:400 20px/1 var(--hand);color:var(--red);transform:rotate(-5deg);margin:0 0 6px auto;white-space:nowrap}
+body.ingame .logo{font-size:26px;text-shadow:2px 2px 0 var(--gold)}
+body.ingame .logo svg{bottom:-9px;height:10px}
+body.ingame .tagline{display:none}
+h2{font:400 21px/1.15 var(--disp);margin:0 0 8px}
+p{margin:6px 0}
+.card{background:var(--card);border:var(--line);border-radius:20px;box-shadow:5px 6px 0 var(--ink);padding:16px 16px 18px;margin:20px 0}
+.card.pine{background:var(--pine-soft)}.card.red{background:var(--red-soft)}.card.gold{background:var(--gold-soft)}.card.snow{background:var(--snow)}
+.mut{color:var(--mut);font-size:15px}
+.hand{font:400 21px/1.2 var(--hand)}
+input{width:100%;background:#fff;color:var(--ink);border:var(--line);border-radius:14px;padding:12px 14px;font:600 17px var(--body);margin-top:10px}
+input::placeholder{color:#9C9283}
+input:focus{outline:4px solid var(--gold);outline-offset:1px}
+button{font-family:var(--body);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid var(--green);outline-offset:2px}
+.btn{display:block;width:100%;border:var(--line);border-radius:16px;padding:13px 16px;background:var(--red);color:#fff;font:800 18px var(--body);box-shadow:0 5px 0 var(--ink);margin-top:14px;transition:transform .06s,box-shadow .06s}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.green{background:var(--green);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.mini{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 9px;font:700 13px var(--body);box-shadow:0 2px 0 var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.opt{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:7px 16px;box-shadow:0 3px 0 var(--ink);font:800 16px var(--body)}
+.opt.sel{background:var(--gold-soft)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;padding:8px 0;border-bottom:2px dashed var(--rule)}
+.row:last-child{border-bottom:0}
+.who{display:flex;align-items:center;gap:10px;flex:1 1 150px}
+.who .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.av{display:inline-block;flex:none;line-height:0;border-radius:50%}
+.av svg{width:100%;height:100%;display:block}
+button.av{padding:0;border:0;background:none}
+.sticker{display:inline-block;font:800 13px var(--body);background:var(--gold);border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px;transform:rotate(-3deg);white-space:nowrap}
+.sticker.red{background:var(--red);color:#fff}.sticker.green{background:var(--green);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px 3px 4px;font:800 14px var(--body)}
+.chip.plain{padding:3px 12px}
+#err{color:var(--red);font-weight:800;min-height:1.3em;font-size:15px;margin-top:6px}
+.foot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.me{display:flex;gap:14px;align-items:center}
+.me .av{box-shadow:4px 4px 0 var(--ink)}
+.me .side{flex:1}
+.codebox{text-align:center}
+.code{display:inline-block;font:400 52px/1 var(--disp);letter-spacing:8px;background:var(--gold);border:var(--line);border-radius:16px;padding:8px 10px 10px 18px;transform:rotate(-2deg);box-shadow:4px 5px 0 var(--ink);margin:6px 0 10px}
+ol.how{margin:8px 0 0;padding-left:22px}ol.how li{margin:4px 0}
+/* Bingokaart */
+.board{display:grid;gap:6px;margin:14px 0 6px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.cell{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);
+  font:700 var(--fs,12.5px)/1.15 var(--body);overflow:hidden;hyphens:auto;-webkit-hyphens:auto;word-break:break-word}
+.cell span{position:relative;z-index:1;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.cell.on{background:var(--pine-soft)}
+.cell.on::after{content:"";position:absolute;inset:7%;border-radius:50%;border:3.5px solid var(--red);opacity:.7;transform:rotate(-8deg)}
+.cell.free{background:var(--gold-soft)}
+.cell.line{background:#BFE6CC}
+.cell.ask{outline:4px solid var(--gold);outline-offset:1px}
+.sheet{position:sticky;top:8px;z-index:5}
+.sheet .ev{font:400 24px/1.15 var(--disp);margin:6px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .btn{margin-top:10px}
+.feed .msg{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:2px dashed var(--rule)}
+.feed .msg:last-child{border-bottom:0}
+.feed .msg .tx{flex:1}
+.list button{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;margin:7px 0;font:600 15px var(--body);box-shadow:0 2px 0 var(--ink)}
+.list button .tag{float:right;font-size:12px;font-weight:800;color:var(--green)}
+.prog{display:flex;align-items:center;gap:8px}
+.bar{flex:1;height:10px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+/* Bingo! */
+.bingo{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(29,27,26,.55);padding:24px;animation:pop .25s ease-out}
+.bingo .box{background:var(--gold);border:var(--line);border-radius:24px;box-shadow:6px 7px 0 var(--ink);padding:22px 20px;text-align:center;max-width:360px;width:100%}
+.bingo .big{font:400 56px/1 var(--disp);color:var(--red);text-shadow:3px 3px 0 #fff;margin:6px 0}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.flakes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:21}
+.flakes i{position:absolute;top:-16px;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;animation:fall 1.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(500deg)}}
+.res{display:flex;gap:12px;align-items:center}
+.res .rank{font:400 26px/1 var(--disp);min-width:26px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <h1 class="logo">Kerst<b>bingo</b><svg viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C28 2 46 19 72 10 S118 3 146 12 S192 18 217 6" fill="none" stroke="#D7263D" stroke-width="5" stroke-linecap="round"/></svg></h1>
+    <div class="tagline">wie heeft er een rij?</div>
+  </header>
+  <div id="err" role="status"></div>
+  <div id="app"></div>
+</main>
+<script src="../config.js"></script>
+<script src="../avatar.js"></script>
+<script src="gebeurtenissen.js"></script>
+<script src="../peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s)"></script>
+<script>
+(()=>{
+// ---------- Basis ----------
+const CFG=window.KRABBEL_CONFIG||{},AV=window.KrabbelAvatar,EV=window.KERSTBINGO;
+const app=document.getElementById('app'),errEl=document.getElementById('err');
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const h=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const btn=(x,fn,c,dis)=>{const b=h('button',x,'btn '+(c||''));b.disabled=!!dis;b.onclick=fn;return b};
+const mini=(x,fn)=>{const b=h('button',x,'mini');b.onclick=fn;return b};
+const card=(...k)=>{const c=h('div',null,'card');c.append(...k);return c};
+const tcard=(cls,...k)=>{const c=card(...k);c.classList.add(...cls.split(' '));return c};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=()=>Math.random().toString(36).slice(2,10);
+const say=m=>{errEl.textContent=m||''};
+function avEl(av,size,tag){const s=h(tag||'span',null,'av');s.style.width=s.style.height=size+'px';s.innerHTML=AV.svg(AV.sanitize(av)||[0,1,0,0,0,0,0,0,0]);return s}
+let myAv=(()=>{try{return AV.sanitize(JSON.parse(ls.get('krabbel_av')||'null'))}catch(e){return null}})();
+if(!myAv){myAv=AV.random();ls.set('krabbel_av',JSON.stringify(myAv))}
+function buzz(ok){try{if(navigator.vibrate)navigator.vibrate(ok?[40,50,40,50,80]:15)}catch(e){}}
+function snow(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=h('div',null,'flakes'),cols=['#D7263D','#1E7A50','#F2B632','#FFFFFF','#3FA7F5'];
+  for(let i=0;i<30;i++){const c=h('i');c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*.4)+'s';c.style.animationDuration=(1.1+Math.random()*.8)+'s';box.append(c)}
+  document.body.append(box);setTimeout(()=>box.remove(),2600);
+}
+let wake=null;
+async function keepAwake(){try{if(navigator.wakeLock&&document.visibilityState==='visible')wake=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(code&&document.visibilityState==='visible')keepAwake()});
+
+// ---------- Filter ----------
+const BAD=new Set(['kanker','kk','kkr','tering','tyfus','tiefus','kut','kutwijf','lul','klootzak','hoer','hoeren','slet','neuk','neuken','fuck','fucking','fucker','shit','cunt','bitch','dick','nigger','nigga','neger','negers','flikker','flikkers','mongool','nazi','hitler','pedo','kinderlokker']);
+const BADPART=['kanker','fuck','nigger','nigga','klootzak','kutwijf','kinderlokker'];
+const toks=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(Boolean);
+const rude=s=>toks(s).some(w=>BAD.has(w)||BADPART.some(b=>w.includes(b)));
+
+// ---------- Verbinding (zoals Krabbel: de telefoon van de host bewaart het spel) ----------
+let me={id:ss.get('kb_id')||('p'+rid())};ss.set('kb_id',me.id);
+let room=null,players=[],claims=[],custom=[],code=null,cfg={size:4,pittig:true},ask=null,showAll=false,seenWin=new Set(),primed=null;
+let S={room:null,players:{},claims:{},custom:{}},peer=null,isHost=false,hostConn=null,guests=[],listeners=[];
+function apply(op,p,d){
+  const r=p.split('/').slice(2);
+  if(!r.length){S.room=op==='set'?d:{...S.room,...d};return}
+  const c=S[r[0]];if(!c||!r[1])return;
+  if(op==='del'){delete c[r[1]];return}
+  c[r[1]]=op==='set'?d:{...c[r[1]],...d};
+}
+function notify(){listeners.forEach(f=>f(S))}
+function push(){guests.forEach(c=>{if(c.open)c.send({t:'s',S})});notify()}
+function write(op,p,d){
+  if(isHost){hostApply(null,op,p,d);return}
+  if(hostConn&&hostConn.open)hostConn.send({t:'w',op,p,d});else say('Geen verbinding met de host.');
+}
+const doc=p=>({set:d=>write('set',p,d),update:d=>write('update',p,d),delete:()=>write('del',p)});
+const rcode=()=>{const L='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=L[Math.floor(Math.random()*L.length)];return c};
+const newPeer=id=>new Promise((res,rej)=>{if(typeof Peer==='undefined')return rej({type:'nopeerjs'});const p=id?new Peer(id):new Peer();p.on('open',()=>res(p));p.on('error',rej)});
+const rp=()=>'rooms/'+code;
+const setRoom=o=>doc(rp()).update(o);
+
+// Kaart maken: willekeurige gebeurtenissen uit de pot; bij 5x5 is het midden een vrij vakje (-1).
+function makeCard(n,poolLen){
+  const k=n*n-(n===5?1:0),idx=shuffle([...Array(poolLen).keys()]).slice(0,k);
+  if(n===5)idx.splice(12,0,-1);
+  return idx;
+}
+// Alles wat iemand (ook de host zelf) wil veranderen, loopt hierlangs; de host controleert het.
+function hostApply(conn,op,p,d){
+  const pid=conn?conn.pid:me.id,r=typeof p==='string'?p.split('/'):[],coll=r[2],id=r[3],R=S.room,banned=(R&&R.banned)||[];
+  if(conn){
+    if(!coll||!id||coll==='room'||!(coll in S))return;
+    if(coll!=='players'&&(!pid||banned.includes(pid)))return;
+  }
+  if(coll==='players'&&id){
+    if(op==='del'){if(conn)return;apply('del',p);push();return}
+    if(banned.includes(id)){if(conn)try{conn.close()}catch(e){};return}
+    if(conn){if(conn.pid&&conn.pid!==id)return;conn.pid=id}
+    const old=S.players[id]||{},name=String((d&&d.name)||old.name||'').slice(0,20);
+    let cardv=old.card&&old.round===R.round?old.card:null;
+    if(!cardv&&R.phase!=='lobby'&&R.pool)cardv=makeCard(R.size,R.pool.length);
+    d={name:!name.trim()||rude(name)?'Speler':name,av:AV.sanitize(d&&d.av)||old.av||AV.random(),card:cardv||null,round:cardv?R.round:0};
+    apply('set',p,d);push();return;
+  }
+  if(coll==='claims'&&id){
+    const [rd,ix]=id.split('_').map(Number);
+    if(op==='del'){const c=S.claims[id];if(!c||(conn&&c.by!==pid))return;apply('del',p);push();return}
+    if(!R||R.phase!=='play'||rd!==R.round||!Number.isInteger(ix)||ix<0||ix>=R.pool.length||S.claims[id])return;
+    apply('set',p,{r:rd,e:ix,by:pid,at:Date.now()});push();return;
+  }
+  if(coll==='custom'&&id){
+    if(op==='del'){if(conn)return;apply('del',p);push();return}
+    const t=String((d&&d.t)||'').trim().slice(0,60);if(!t||rude(t))return;
+    apply('set',p,{t,by:pid});push();return;
+  }
+  if(!conn&&!coll){apply(op,p,d);push()}
+}
+async function connect(create,c){
+  if(create){
+    for(let t=0;t<6&&!isHost;t++){c=rcode();try{peer=await newPeer('kerstbingo-'+c);isHost=true}catch(e){if(e.type!=='unavailable-id')throw e}}
+    if(!isHost){say('Geen kamer kunnen maken, probeer het nog eens.');return null}
+    peer.on('connection',conn=>{
+      guests.push(conn);
+      conn.on('open',()=>conn.send({t:'s',S}));
+      conn.on('data',m=>{if(m&&m.t==='w')hostApply(conn,m.op,m.p,m.d)});
+      conn.on('close',()=>{guests=guests.filter(x=>x!==conn)});
+    });
+    peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+    apply('set','rooms/'+c,{host:me.id,phase:'lobby',round:0,size:4,pool:[],banned:[]});
+  }else{
+    c=c.trim().toUpperCase();if(c.length!==4){say('Vul de code van 4 letters in.');return null}
+    peer=await newPeer();hostConn=peer.connect('kerstbingo-'+c,{reliable:true});
+    hostConn.on('data',m=>{if(m&&m.t==='s'){S=m.S;notify()}});
+    hostConn.on('close',()=>{if(!(room&&(room.banned||[]).includes(me.id)))say('De host is weg, het spel is afgelopen.')});
+    await new Promise((res,rej)=>{hostConn.on('open',res);peer.on('error',rej);setTimeout(()=>rej({type:'timeout'}),10000)});
+  }
+  return c;
+}
+// Eén luisteraar die alles tegelijk bijwerkt, zodat elk scherm een complete, kloppende stand ziet.
+function subscribe(){
+  const list=o=>Object.entries(o||{}).map(([id,v])=>({id,...v}));
+  listeners.push(st=>{room=st.room;players=list(st.players);claims=list(st.claims);custom=list(st.custom);render()});
+  notify();
+}
+const errMsg=e=>e&&(e.type==='peer-unavailable'||e.type==='timeout')?'Kamer niet gevonden, of de host heeft de app gesloten.':
+  e&&e.type==='nopeerjs'?'De verbinding kon niet laden. Controleer je internet en probeer opnieuw.':'Dat lukte niet: '+((e&&(e.type||e.message))||e);
+async function enter(name,c,create){
+  say('');name=name.trim();if(!name){say('Vul eerst je naam in.');return}
+  if(rude(name)){say('Kies een andere naam.');return}
+  ls.set('krabbel_name',name);say('Verbinden…');
+  try{
+    code=await connect(create,c);if(!code)return;
+    subscribe();doc(rp()+'/players/'+me.id).set({name:name.slice(0,20),av:myAv});say('');keepAwake();
+    if(!isHost)ensureJoined(name.slice(0,20),0);
+  }catch(e){say(errMsg(e))}
+}
+function ensureJoined(name,tries){
+  setTimeout(()=>{if(!room||isHost||tries>4||(room.banned||[]).includes(me.id)||players.some(p=>p.id===me.id))return;
+    doc(rp()+'/players/'+me.id).set({name,av:myAv});ensureJoined(name,tries+1)},2000);
+}
+
+// ---------- Spelregels ----------
+const pl=id=>players.find(p=>p.id===id)||{};
+const nm=id=>pl(id).name||'Iemand';
+const roundClaims=()=>claims.filter(c=>room&&c.r===room.round).sort((a,b)=>a.at-b.at);
+function lines(n){
+  const L=[];for(let i=0;i<n;i++){L.push([...Array(n)].map((_,j)=>i*n+j));L.push([...Array(n)].map((_,j)=>j*n+i))}
+  L.push([...Array(n)].map((_,j)=>j*n+j));L.push([...Array(n)].map((_,j)=>j*n+(n-1-j)));return L;
+}
+// Wie had wanneer een volle rij? Berekend uit de volgorde van afgestreepte gebeurtenissen, dus ongedaan maken klopt altijd.
+function standings(){
+  const rc=roundClaims(),n=room.size,L=lines(n),out=[];
+  for(const p of players){
+    if(!p.card||p.round!==room.round)continue;
+    const marked=new Set(),pos=new Map(p.card.map((e,i)=>[e,i]));
+    p.card.forEach((e,i)=>{if(e===-1)marked.add(i)});
+    let at=null,line=null;
+    const best=()=>Math.max(...L.map(l=>l.filter(i=>marked.has(i)).length));
+    for(const c of rc){
+      if(pos.has(c.e))marked.add(pos.get(c.e));
+      if(at==null){const hit=L.find(l=>l.every(i=>marked.has(i)));if(hit){at=c.at;line=hit}}
+    }
+    out.push({id:p.id,name:p.name,av:p.av,count:[...marked].length,best:best(),at,line});
+  }
+  const winners=out.filter(s=>s.at!=null).sort((a,b)=>a.at-b.at);
+  winners.forEach((w,i)=>w.rank=i+1);
+  return {all:out,winners};
+}
+function claim(e){
+  ask=null;
+  doc(rp()+'/claims/'+room.round+'_'+e).set({by:me.id});buzz(false);
+}
+function start(newRound){
+  const pool=EV.gezellig.concat(cfg.pittig?EV.pittig:[],custom.map(c=>c.t));
+  const uniq=[...new Set(pool)];
+  const n=cfg.size,need=n*n-(n===5?1:0);
+  if(uniq.length<need){say('Te weinig gebeurtenissen.');return}
+  const round=(room.round||0)+1;
+  setRoom({phase:'play',round,size:n,pool:uniq});
+  players.forEach(p=>apply('set',rp()+'/players/'+p.id,{...S.players[p.id],card:makeCard(n,uniq.length),round}));
+  push();seenWin=new Set();
+}
+
+// ---------- Schermen ----------
+function head(){
+  const t=h('div',null,'top'),c=h('span',null,'chip');c.append(avEl(myAv,26),h('span','Kamer '+code));t.append(c);
+  if(room&&room.phase==='play')t.append(h('span','Ronde '+room.round,'chip plain'));
+  return t;
+}
+function joinView(){
+  room=null;document.body.classList.remove('ingame');
+  const name=h('input');name.placeholder='Je naam';name.maxLength=20;name.value=ls.get('krabbel_name')||'';name.autocomplete='nickname';
+  name.oninput=()=>ls.set('krabbel_name',name.value.trim());
+  const cd=h('input');cd.placeholder='Kamercode (4 letters)';cd.maxLength=4;cd.style.textTransform='uppercase';cd.autocapitalize='characters';cd.autocomplete='off';
+  const a=avEl(myAv,84,'button');a.setAttribute('aria-label','Andere avatar');
+  a.onclick=()=>{myAv=AV.random();ls.set('krabbel_av',JSON.stringify(myAv));joinView()};
+  const side=h('div',null,'side');side.append(h('h2','Jouw speler'),name);
+  const me1=h('div',null,'me');me1.append(a,side);
+  const how=h('ol',null,'how');
+  ['Iedereen krijgt een eigen kaart met dingen die tijdens kerst kunnen gebeuren.','Gebeurt er iets? Tik het aan. Iedereen die het op zijn kaart heeft, krijgt het ook.','Eerst een volle rij, kolom of diagonaal? BINGO!'].forEach(t=>how.append(h('li',t)));
+  app.replaceChildren(
+    tcard('gold',me1,h('p','Tik op je avatar voor een andere. Je Krabbel-avatar doet ook hier mee.','mut')),
+    card(h('h2','Doe mee'),h('p','Heeft iemand een kamercode? Vul hem hier in.','mut'),cd,btn('Meedoen',()=>enter(name.value,cd.value,false))),
+    tcard('pine',h('h2','Of begin zelf'),h('p','Jij wordt de host. Houd de app open tot het spel klaar is.','mut'),btn('Nieuw spel starten',()=>enter(name.value,'',true),'green')),
+    tcard('snow',h('h2','Hoe werkt het?'),how),
+    (()=>{const f=h('div',null,'foot'),l=h('a','Speel ook Krabbel, het tekenspel','mini');l.href='../';l.style.textDecoration='none';f.append(l);return f})());
+}
+function playerRow(p,extra){
+  const r=h('div',null,'row'),who=h('div',null,'who');
+  who.append(avEl(p.av,40),h('span',p.name+(p.id===room.host?' (host)':'')+(p.id===me.id?' (jij)':''),'nm'));r.append(who);
+  const acts=h('span',null,'acts');
+  if(extra)acts.append(extra);
+  if(room.host===me.id&&p.id!==me.id&&room.phase==='lobby')acts.append(mini('Verwijder',()=>{setRoom({banned:[...(room.banned||[]),p.id]});doc(rp()+'/players/'+p.id).delete();guests.filter(c=>c.pid===p.id).forEach(c=>setTimeout(()=>{try{c.close()}catch(e){}},400))}));
+  r.append(acts);return r;
+}
+function lobby(out,host){
+  const cb=tcard('gold codebox',h('div','Kamercode','mut'),h('div',code,'code'),h('p','Laat de familie dit intypen in Kerstbingo.','mut'),btn('Deel de code',share,'alt'));
+  const l=h('div');players.forEach(p=>l.append(playerRow(p)));
+  out.push(cb,card(h('h2','Spelers ('+players.length+')'),l));
+  const t=h('input');t.id='cust';t.placeholder='Bijv. "Tante Ria komt te laat"';t.maxLength=60;
+  const add=()=>{const x=t.value.trim();t.value='';if(!x)return;if(rude(x)){say('Dat mag er niet in.');return}say('');doc(rp()+'/custom/'+rid()).set({t:x})};
+  t.onkeydown=e=>{if(e.key==='Enter')add()};
+  const cl=h('div');custom.forEach(c=>{const r=h('div',null,'row');r.append(h('span',c.t));if(host)r.append(mini('Weg',()=>doc(rp()+'/custom/'+c.id).delete()));cl.append(r)});
+  out.push(tcard('red',h('h2','Eigen gebeurtenissen'),h('p','Iets wat bij jullie familie altijd gebeurt? Zet het erbij, het komt op de kaarten.','mut'),cl,t,btn('Toevoegen',add,'alt')));
+  if(host){
+    const chips=(o,cur,set)=>{const d=h('div',null,'chips');o.forEach(([v,lab])=>{const b=h('button',lab,'opt'+(cur===v?' sel':''));b.onclick=()=>{set(v);render()};d.append(b)});return d};
+    out.push(card(h('h2','Kaart'),chips([[4,'4 × 4 (snel)'],[5,'5 × 5 (lang)']],cfg.size,v=>cfg.size=v),
+      h('h2','Gebeurtenissen'),chips([[false,'Alleen gezellig'],[true,'Ook pittig']],cfg.pittig,v=>cfg.pittig=v),
+      h('p',cfg.pittig?'Met vragen als "Wanneer ga jij eens trouwen?" en politiek aan tafel.':'Alleen de gezellige dingen.','mut')),
+      btn(room.round?'Nieuwe ronde starten':'Start de bingo',()=>start(),'green',players.length<2));
+    if(players.length<2)out.push(h('p','Je hebt minstens 2 spelers nodig.','mut'));
+  }else out.push(h('p','Wachten tot de host begint…','hand'));
+}
+async function share(){
+  const text='Speel mee met Kerstbingo! Kamercode: '+code+(location.protocol.startsWith('http')?'\n'+location.origin+location.pathname:'');
+  try{if(navigator.share){await navigator.share({title:'Kerstbingo',text});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(text);say('Uitnodiging gekopieerd.')}catch(e){say('Kamercode: '+code)}
+}
+function play(out,host){
+  const P=room.pool,mine=pl(me.id),st=standings(),rc=roundClaims(),claimed=new Map(rc.map(c=>[c.e,c]));
+  const myS=st.all.find(s=>s.id===me.id),n=room.size;
+  if(ask!=null&&claimed.has(ask))ask=null;
+  if(ask!=null){
+    const sh=tcard('gold sheet',h('div','Is dit gebeurd?','mut'),h('div',P[ask],'ev'));
+    const two=h('div',null,'two');two.append(btn('Ja, gebeurd!',()=>claim(ask),'green'),btn('Nee',()=>{ask=null;render()},'alt'));
+    sh.append(two);out.push(sh);
+  }
+  if(mine.card&&mine.round===room.round){
+    const status=myS&&myS.at!=null?h('span','BINGO! #'+myS.rank,'sticker red'):myS&&myS.best===n-1?h('span','Nog 1 te gaan!','sticker'):h('span',(myS?myS.count:0)+' van '+n*n+' afgestreept','mut');
+    const top=h('div',null,'top');top.append(h('h2','Jouw kaart'),status);
+    const b=h('div',null,'board');b.style.setProperty('--n',n);b.style.setProperty('--fs',n===5?'10.5px':'12.5px');
+    const line=new Set(myS&&myS.line||[]);
+    mine.card.forEach((e,i)=>{
+      const c=h('button',null,'cell');
+      if(e===-1){c.classList.add('free','on');c.append(h('span','Vrij vakje: het is kerst!'));c.disabled=true}
+      else{const cl=claimed.get(e);c.append(h('span',P[e]));c.setAttribute('aria-label',P[e]+(cl?', afgestreept door '+nm(cl.by):''));
+        if(cl)c.classList.add('on');if(ask===e)c.classList.add('ask');
+        c.onclick=()=>{if(claimed.has(e)){say('"'+P[e]+'" is al afgestreept door '+nm(claimed.get(e).by)+'.');return}say('');ask=e;render();scrollTo({top:0,behavior:'smooth'})}}
+      if(line.has(i))c.classList.add('line');
+      b.append(c);
+    });
+    out.push(card(top,b,h('p','Tik op een vakje als het gebeurt. Wie het ook op zijn kaart heeft, krijgt het mee.','mut')));
+  }else out.push(card(h('p','Je kaart wordt gemaakt…','mut')));
+  // Iets anders gebeurd
+  const open=P.map((t,i)=>[t,i]).filter(([,i])=>!claimed.has(i));
+  const other=card(h('h2','Iets anders gezien?'),h('p','Ook wat niet op jouw kaart staat, kan iemand anders helpen.','mut'));
+  if(showAll){
+    const lst=h('div',null,'list');const myset=new Set((mine.card||[]));
+    open.sort((a,b)=>a[0].localeCompare(b[0],'nl')).forEach(([t,i])=>{const b=h('button',t);if(myset.has(i))b.append(h('span','op jouw kaart','tag'));b.onclick=()=>{ask=i;showAll=false;render();scrollTo({top:0,behavior:'smooth'})};lst.append(b)});
+    other.append(lst,btn('Sluiten',()=>{showAll=false;render()},'alt'));
+  }else other.append(btn('Toon alle gebeurtenissen ('+open.length+')',()=>{showAll=true;render()},'alt'));
+  out.push(other);
+  // Stand
+  const sc=card(h('h2','Stand'));
+  st.all.slice().sort((a,b)=>(a.rank||99)-(b.rank||99)||b.best-a.best||b.count-a.count).forEach(s=>{
+    const pr=h('div',null,'prog'),bar=h('div',null,'bar'),fill=h('i');fill.style.width=Math.round(100*s.best/n)+'%';bar.append(fill);pr.append(bar);
+    const tag=s.rank?h('span','BINGO #'+s.rank,'sticker red'):s.best===n-1?h('span','Nog 1!','sticker'):h('span',s.count+(s.count===1?' vakje':' vakjes'),'mut');
+    const r=h('div',null,'row'),who=h('div',null,'who');who.append(avEl(s.av,36),h('span',s.name+(s.id===me.id?' (jij)':''),'nm'));r.append(who,tag);sc.append(r)});
+  out.push(sc);
+  // Wat er gebeurde
+  const fd=h('div',null,'feed');
+  rc.slice().reverse().forEach(c=>{const m=h('div',null,'msg'),tx=h('div',null,'tx');
+    tx.append(h('b',nm(c.by)),document.createTextNode(': '+P[c.e]));m.append(avEl(pl(c.by).av,28),tx);
+    if(host||c.by===me.id)m.append(mini('Ongedaan',()=>doc(rp()+'/claims/'+c.r+'_'+c.e).delete()));fd.append(m)});
+  if(!rc.length)fd.append(h('p','Nog niets gebeurd. Houd de familie goed in de gaten!','hand'));
+  out.push(card(h('h2','Wat er gebeurde'),fd));
+  if(host)out.push(btn('Ronde afsluiten',()=>setRoom({phase:'end'}),'gold'));
+}
+function end(out,host){
+  const st=standings(),order=st.winners.concat(st.all.filter(s=>s.at==null).sort((a,b)=>b.best-a.best||b.count-a.count));
+  out.push(h('h2','Uitslag ronde '+room.round));
+  if(!st.winners.length)out.push(h('p','Geen bingo deze ronde. Jullie familie is te braaf!','hand'));
+  order.forEach((s,i)=>{const r=h('div',null,'res'),tx=h('div');
+    tx.append(h('div',s.name,'nm'),h('div',s.rank?(s.rank===1?'Winnaar! Bingo als eerste':'Bingo als '+s.rank+'e'):s.count+(s.count===1?' vakje':' vakjes')+' afgestreept','mut'));
+    r.append(h('div',String(i+1),'rank'),avEl(s.av,s.rank===1?72:56),tx);const c=card(r);if(s.rank===1)c.classList.add('gold');out.push(c)});
+  if(host)out.push(btn('Nieuwe ronde',()=>{setRoom({phase:'lobby'})},'green'));
+  out.push(btn('Terug naar start',()=>location.reload(),'alt'));
+}
+function bingoPopup(w){
+  document.querySelectorAll('.bingo').forEach(x=>x.remove());
+  const o=h('div',null,'bingo'),bx=h('div',null,'box');
+  bx.append(avEl(w.av,96),h('div','BINGO!','big'),h('div',(w.id===me.id?'Jij hebt':w.name+' heeft')+' een volle rij!','hand'),btn('Verder spelen',()=>o.remove(),'alt'));
+  o.append(bx);o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o);snow();buzz(true);setTimeout(()=>o.remove(),6000);
+}
+let lastPhase=null;
+function render(){
+  if(!room)return;
+  if(room.phase!==lastPhase){if(lastPhase!==null)say('');lastPhase=room.phase;ask=null;showAll=false}
+  document.body.classList.toggle('ingame',room.phase==='play');
+  if(!isHost&&(room.banned||[]).includes(me.id)){app.replaceChildren(tcard('red',h('h2','Je bent uit het spel gehaald'),btn('Terug naar start',()=>location.reload(),'alt')));return}
+  const host=room.host===me.id,out=[head()];
+  const keep={};let focusId=null;app.querySelectorAll('input[id]').forEach(i=>{keep[i.id]=i.value;if(document.activeElement===i)focusId=i.id});
+  if(room.phase==='lobby')lobby(out,host);
+  else if(room.phase==='play'){
+    play(out,host);
+    // Bingo's die er al waren toen je binnenkwam, krijgen geen melding; nieuwe wel.
+    const st=standings(),fresh=primed!==room.round;primed=room.round;
+    for(const w of st.winners){const k=room.round+':'+w.id;if(!seenWin.has(k)){seenWin.add(k);if(!fresh)bingoPopup(w)}}
+  }else end(out,host);
+  app.replaceChildren(...out);
+  for(const id in keep){const el=document.getElementById(id);if(el)el.value=keep[id]}
+  if(focusId){const el=document.getElementById(focusId);if(el)el.focus()}
+}
+joinView();
+})();
+</script>
+</body>
+</html>

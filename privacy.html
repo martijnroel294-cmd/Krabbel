@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF6E6">
+<link rel="icon" href="icon-192.png">
+<title>Krabbel – Privacybeleid</title>
+<style>
+@font-face{font-family:"Erica One";src:url(fonts/erica-one.ttf) format("truetype")}
+@font-face{font-family:"Outfit";font-weight:400 600;src:url(fonts/outfit-regular.ttf) format("truetype")}
+@font-face{font-family:"Outfit";font-weight:700 900;src:url(fonts/outfit-bold.ttf) format("truetype")}
+body{margin:0;color:#1D1B1A;font:17px/1.6 Outfit,system-ui,-apple-system,sans-serif;background:#FFF6E6 radial-gradient(#EADBC0 1.3px,transparent 1.7px) 0 0/22px 22px}
+main{max-width:680px;margin:24px auto;padding:22px 22px 28px;background:#FFFDF8;border:3px solid #1D1B1A;border-radius:20px;box-shadow:5px 6px 0 #1D1B1A}
+@media(max-width:720px){main{margin:16px}}
+h1{font:400 32px/1.1 "Erica One",system-ui,sans-serif;margin:0 0 6px;text-shadow:2px 2px 0 #FFC531}
+h2{font:400 21px/1.2 "Erica One",system-ui,sans-serif;margin-top:26px}
+p,li{color:#3A352F}a{color:#C7361A;font-weight:700}
+</style></head>
+<body><main>
+<h1>Privacybeleid van Krabbel</h1>
+<p>Laatst bijgewerkt: <span id="d">21 december 2026</span></p>
+<p>Krabbel is een teken- en raadspel voor vrienden. We vinden privacy belangrijk en hebben de app zo gebouwd dat we zo weinig mogelijk over je weten.</p>
+<h2>Wat we niet doen</h2>
+<ul><li>Krabbel heeft geen accounts en vraagt geen e-mailadres, telefoonnummer of locatie.</li>
+<li>We bewaren je naam, tekeningen en gokken niet op een eigen server.</li>
+<li>Er zitten geen advertenties, analysetools of trackers in de app.</li></ul>
+<h2>Je avatar</h2>
+<p>De avatar die je samenstelt bestaat alleen uit gekozen onderdelen (kapsel, kleuren, ogen en dergelijke). Hij wordt op je toestel bewaard en tijdens een spel alleen naar de andere spelers in je kamer gestuurd.</p>
+<h2>Wat er gebeurt als je speelt</h2>
+<ul><li><strong>Samen spelen met een kamercode:</strong> je naam, avatar, tekeningen en gokken gaan rechtstreeks naar de andere spelers in je kamer. De telefoon van de host houdt het spel bij. Als het spel stopt, is alles weg.</li>
+<li><strong>Verbinden:</strong> om telefoons met elkaar te verbinden gebruikt de app de openbare PeerJS-verbindingsdienst en standaard STUN/TURN-servers (van PeerJS en Google). Die zien tijdelijk je IP-adres en een willekeurige verbindings-ID, alleen om de verbinding op te zetten.</li>
+<li><strong>Op één telefoon spelen:</strong> dan blijft alles op je toestel.</li>
+<li><strong>Op je toestel:</strong> de app onthoudt je naam en welke pakketten je hebt gekocht, zodat je dat niet steeds opnieuw hoeft in te vullen.</li></ul>
+<h2>Aankopen</h2>
+<p>Aankopen van woordpakketten lopen via Apple. Wij krijgen geen betaalgegevens te zien.</p>
+<h2>Melden en blokkeren</h2>
+<p>Je kunt een speler blokkeren en melden in de app. Een melding opent een e-mail aan ons met de naam van de speler en de kamercode. We gebruiken die gegevens alleen om de melding af te handelen en reageren binnen 24 uur.</p>
+<h2>Leeftijd</h2>
+<p>Krabbel is niet bedoeld voor kinderen jonger dan 13 jaar. Het 18+-pakket is alleen voor volwassenen.</p>
+<h2>Contact</h2>
+<p>Vragen of een melding? Mail naar <a id="m" href="#">ons supportadres</a>.</p>
+</main>
+<script src="config.js"></script>
+<script>var e=(window.KRABBEL_CONFIG||{}).contactEmail;if(e){var a=document.getElementById('m');a.textContent=e;a.href='mailto:'+e}</script>
+</body></html>
