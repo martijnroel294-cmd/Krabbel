@@ -8,6 +8,7 @@ Werk zelfstandig. Stop alleen en vraag de gebruiker iets bij de punten onder **W
 - `www/index.html`: het hele spel. Online spelen met kamercode (peer-to-peer via PeerJS), spelen op één telefoon, melden/blokkeren/verwijderen, filter op scheldwoorden, trillen, code delen, tekening bewaren, in-app-aankopen.
 - `www/avatar.js`: de avatarmaker (9 categorieën: huid, haar, haarkleur, ogen, mond, gezicht, hoofd, shirt, achtergrond). Een avatar is een lijst van 9 getallen; `sanitize` controleert invoer van andere spelers.
 - Huisstijl: papier met stippen (`#FFF6E6`), inkt `#1D1B1A`, tomaat `#EF4B2A`, zon `#FFC531`, hemel `#3FA7F5`, munt `#22C39B`. Lettertypes in `www/fonts/`: Erica One (koppen), Outfit (tekst), Nothing You Could Do (handschrift), alle met open licentie.
+- `www/kerstbingo/`: aparte webapp Kerstbingo (zelfde huisstijl, kamercode en avatars). Gebeurtenissen in `gebeurtenissen.js`. Test: `python3 tests/test_kerstbingo.py www`. Hoort niet in de iPhone-app van Krabbel; sluit de map uit bij `npx cap sync` als je dat wilt.
 - `www/packs.js`: woordpakketten Normaal (gratis, 444), Pittig (326) en 18+ (310). Houd 18+ ondeugend en suggestief, nooit seksueel expliciet.
 - `www/config.js`: contactadres en product-ID's. **Moet ingevuld worden.**
 - `www/privacy.html`, `www/support.html`: pagina's voor de App Store-URL's.

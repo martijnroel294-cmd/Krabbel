@@ -10,6 +10,9 @@ Open de link op je telefoon en zet hem op je beginscherm (iPhone: Safari > Deel 
 - 1 tot 3 beurten per speler, 45 tot 90 seconden per beurt, punten en eindtitels.
 - Melden, blokkeren, spelers verwijderen en een scheldwoordfilter.
 
+## Kerstbingo
+Bingo met de familie: streep af wat er tijdens kerst gebeurt. Speel op **https://martijnroel294-cmd.github.io/Krabbel/kerstbingo/** (map `www/kerstbingo/`).
+
 ## Mappen
 - `www/` het spel (webversie, en straks de inhoud van de iPhone-app)
 - `appstore/` teksten en screenshots voor App Store Connect

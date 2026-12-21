@@ -521,6 +521,7 @@ function packChips(){
 function footer(){
   const f=h('div',null,'foot');
   f.append(mini('Over en privacy',infoView));
+  if(!NATIVE){const k=h('a','Kerstbingo','mini');k.href='kerstbingo/';k.style.textDecoration='none';f.append(k)}
   if(NATIVE&&Object.keys(PRODUCTS).length)f.append(mini('Aankopen herstellen',restore));
   return f;
 }
