@@ -6,12 +6,14 @@ Werk zelfstandig. Stop alleen en vraag de gebruiker iets bij de punten onder **W
 
 ## Wat er al is
 - `www/index.html`: het hele spel. Online spelen met kamercode (peer-to-peer via PeerJS), spelen op één telefoon, melden/blokkeren/verwijderen, filter op scheldwoorden, trillen, code delen, tekening bewaren, in-app-aankopen.
+- `www/avatar.js`: de avatarmaker (9 categorieën: huid, haar, haarkleur, ogen, mond, gezicht, hoofd, shirt, achtergrond). Een avatar is een lijst van 9 getallen; `sanitize` controleert invoer van andere spelers.
+- Huisstijl: papier met stippen (`#FFF6E6`), inkt `#1D1B1A`, tomaat `#EF4B2A`, zon `#FFC531`, hemel `#3FA7F5`, munt `#22C39B`. Lettertypes in `www/fonts/`: Erica One (koppen), Outfit (tekst), Nothing You Could Do (handschrift), alle met open licentie.
 - `www/packs.js`: woordpakketten Normaal (gratis, 444), Pittig (326) en 18+ (310). Houd 18+ ondeugend en suggestief, nooit seksueel expliciet.
 - `www/config.js`: contactadres en product-ID's. **Moet ingevuld worden.**
 - `www/privacy.html`, `www/support.html`: pagina's voor de App Store-URL's.
 - `assets/icon-only.png` (1024×1024, zonder transparantie), `assets/splash.png`.
 - `appstore/metadata.md`: alle teksten voor App Store Connect. `appstore/screenshots/`: 5 screenshots van 1320×2868.
-- `tests/test_krabbel.py`: speelt online (3 spelers) en op één telefoon een volledig spel, test blokkeren, verwijderen en het filter, en kan screenshots maken.
+- `tests/test_krabbel.py`: speelt online (3 spelers) en op één telefoon een volledig spel, test blokkeren, verwijderen, het filter en de avatars, en kan screenshots maken.
 
 De native koppelingen in `index.html` gebruiken `window.Capacitor.Plugins` (Haptics, Share, Filesystem, KeepAwake) en `window.CdvPurchase` (cordova-plugin-purchase). In de browser vallen ze terug op webfuncties, dus de webversie blijft werken.
 
@@ -48,7 +50,7 @@ De native koppelingen in `index.html` gebruiken `window.Capacitor.Plugins` (Hapt
     - `CFBundleDevelopmentRegion` = `nl`
     - `NSPhotoLibraryAddUsageDescription` = `Krabbel bewaart je tekening in Foto's als je daarom vraagt.` (nodig voor "Bewaar afbeelding" in het deelmenu, anders crasht de app)
     - `ITSAppUsesNonExemptEncryption` = `false`
-    - `UIUserInterfaceStyle` = `Dark`
+    - `UIUserInterfaceStyle` = `Light` (de huisstijl is licht)
     - `UISupportedInterfaceOrientations` alleen `UIInterfaceOrientationPortrait`
     - `UIRequiresFullScreen` = `true`
   - Build settings van target App: `TARGETED_DEVICE_FAMILY = 1` (alleen iPhone, dan zijn geen iPad-screenshots nodig), deployment target minimaal iOS 15.

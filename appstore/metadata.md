@@ -23,6 +23,9 @@ Krabbel is het teken- en raadspel voor een avond met vrienden.
 
 Om de beurt krijgt iemand een geheim woord en tekent het op zijn telefoon. De rest ziet de tekening live verschijnen en raadt zo snel mogelijk. Hoe sneller je raadt, hoe meer punten. En wie goed tekent, scoort ook.
 
+MAAK JE EIGEN AVATAR
+Stel je speler samen uit kapsels, ogen, monden, brillen, hoeden en kleuren. Je avatar zie je terug in de lobby, bij elke gok en op het podium.
+
 SAMEN OF OP ÉÉN TELEFOON
 • Iedereen op de eigen telefoon: één persoon start een spel en deelt de kamercode, de rest doet mee. Geen account nodig.
 • Op één telefoon: geef de telefoon door aan wie tekent, de rest roept hun gok. Werkt zonder internet.
@@ -45,7 +48,7 @@ Blokkeer of meld vervelende spelers, en de host kan spelers verwijderen. Krabbel
 
 **Trefwoorden** (max. 100 tekens, 97 gebruikt):
 ```
-tekenen,raden,partygame,vrienden,spelletje,groepsspel,feestspel,woorden,tekenspel,samen,kamercode
+tekenen,raden,partygame,vrienden,spelletje,groepsspel,feestspel,woorden,tekenspel,avatar,kamercode
 ```
 Gebruik geen merknamen van andere spellen in trefwoorden of beschrijving; dat verbiedt Apple.
 

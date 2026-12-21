@@ -7,7 +7,7 @@
     "vendor": "node scripts/vendor.js",
     "test": "python3 tests/test_krabbel.py www",
     "screenshots": "python3 tests/test_krabbel.py www --screenshots appstore/screenshots",
-    "assets": "npx @capacitor/assets generate --ios --iconBackgroundColor '#0f0b1a' --splashBackgroundColor '#0f0b1a'",
+    "assets": "npx @capacitor/assets generate --ios --iconBackgroundColor '#FFC531' --splashBackgroundColor '#FFF6E6'",
     "ios:sync": "npm run vendor && npx cap sync ios",
     "ios:open": "npx cap open ios"
   },

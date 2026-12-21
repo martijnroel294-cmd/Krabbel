@@ -33,7 +33,7 @@ class Peer{constructor(id){this.id=id||'anon-'+rnd();this.h={};this.conns={};thi
       this.ch.postMessage({type:'ack',to:d.from,from:this.id,cid:d.cid});setTimeout(()=>n._open(),0)}
     else if(d.type==='ack'){c&&c._open()}
     else if(d.type==='close'){if(c&&c.open){c.open=false;c._e('close')}}
-    else if(d.type==='data'){c&&c.open&&c._e('data',d.payload)}}}
+    else if(d.type==='data'){c&&c._e('data',d.payload)}}}
 window.Peer=Peer;})();
 """
 
@@ -206,13 +206,68 @@ with sync_playwright() as pw:
     check("Winnaar" in body(p), "uitslag op één telefoon")
     ctx.close()
 
+
+    # ---------------- Avatars ----------------
+    print("== Avatars ==")
+    ctx = new_ctx(b, 400, 860, 1)
+    a, g = ctx.new_page(), ctx.new_page()
+    for n, p in (("A", a), ("G", g)):
+        p.on("pageerror", lambda e, n=n: errors.append(f"avatar {n} JS-fout: {e}")); p.goto(URL)
+    norm_svg = "el=>el.innerHTML.replace(/kav\\d+/g,'x')"
+    san = a.evaluate("JSON.stringify(KrabbelAvatar.sanitize(['<b>',99,-1,'3',2.7,null,7,8,1e9]))")
+    check(san == "[0,0,0,3,2,0,7,0,0]", f"onzin-avatar wordt opgeschoond ({san})")
+    check(a.evaluate("KrabbelAvatar.svg(['\\\"><script>',0,0,0,0,0,0,0,0]).includes('<script')") is False, "avatar-SVG bevat nooit ingevoerde tekst")
+    g.click("text=Maak je avatar")
+    check(g.locator(".tabs button").count() == 9 and "Jouw speler" in body(g), "avatarmaker opent met 9 categorieën")
+    g.click(".tabs button:has-text('Ogen')"); g.click(".tile:has-text('Sterren')")
+    g.click(".tabs button:has-text('Hoofd')"); g.click(".tile:has-text('Kroon')")
+    g.click(".tabs button:has-text('Achtergrond')"); g.click(".tile:has-text('Munt')")
+    check(g.locator(".tile.sel").inner_text().strip() == "Munt", "gekozen optie is gemarkeerd")
+    g.click("text=Klaar")
+    av = g.evaluate("JSON.parse(localStorage.getItem('krabbel_av'))")
+    check(av[3] == 5 and av[6] == 3 and av[8] == 2, f"avatar wordt onthouden ({av})")
+    g.reload()
+    check(g.evaluate("JSON.parse(localStorage.getItem('krabbel_av'))") == av, "avatar blijft na herladen")
+    mine = g.locator(".me .av").evaluate(norm_svg)
+    a.fill("input[placeholder='Je naam']", "Anna"); a.click("text=Nieuw spel starten"); a.wait_for_selector(".code")
+    code = a.inner_text(".code").strip()
+    g.fill("input[placeholder='Je naam']", "Gijs"); g.fill("input[placeholder='Kamercode (4 letters)']", code); g.click("text=Meedoen")
+    a.wait_for_function("document.body.innerText.includes('Spelers (2)')", timeout=5000)
+    seen = a.locator(".row", has_text="Gijs").locator(".av").evaluate(norm_svg)
+    check(seen == mine, "host ziet precies de avatar die Gijs maakte")
+    g.locator(".row", has_text="Gijs").locator("text=Pas aan").click()
+    cur = g.evaluate("JSON.parse(localStorage.getItem('krabbel_av'))")[4]
+    other = ["Lach", "Tanden", "Oh!", "Tong", "Recht", "Grijns", "Sip", "Gieren"][(cur + 3) % 8]
+    g.click(".tabs button:has-text('Mond')"); g.click(f".tile:has-text('{other}')"); g.click("text=Klaar")
+    time.sleep(0.5)
+    seen2 = a.locator(".row", has_text="Gijs").locator(".av").evaluate(norm_svg)
+    check(seen2 != seen and "Spelers (2)" in body(a), "avatar aanpassen in de lobby komt bij de host aan")
+    a.click("text=Start het spel")
+    for p in (a, g): p.wait_for_function("document.body.innerText.includes('Beurt 1 van 2')", timeout=5000)
+    check(a.locator(".drawer .av").count() == 1 and g.locator(".drawer .av").count() == 1, "tekenaar met avatar in beeld")
+    ctx.close()
+    ctx = new_ctx(b, 400, 860, 1)
+    p = ctx.new_page(); p.on("pageerror", lambda e: errors.append(f"lokaal-avatar JS-fout: {e}")); p.goto(URL)
+    p.click("text=Speel op deze telefoon")
+    for n in ["Ilse", "Joep"]:
+        p.fill("#pname", n); p.keyboard.press("Enter")
+    p.wait_for_function("document.body.innerText.includes('Spelers (2)')", timeout=3000)
+    before = p.locator(".row", has_text="Ilse").locator(".av").evaluate(norm_svg)
+    p.locator(".row", has_text="Ilse").locator("text=Avatar").click()
+    check("Ilse" in p.inner_text(".editor h2"), "op één telefoon: avatar per speler aanpassen")
+    p.click("text=Dobbel!"); p.click("text=Klaar")
+    after = p.locator(".row", has_text="Ilse").locator(".av").evaluate(norm_svg)
+    check(after != before, "dobbelen geeft een nieuwe avatar")
+    ctx.close()
+
     # ---------------- Screenshots ----------------
     if A.screenshots:
         print("== App Store-screenshots (1320x2868) ==")
         os.makedirs(A.screenshots, exist_ok=True)
         ctx = new_ctx(b, 440, 956, 3, words=["huis", "fiets", "pizza"])
         pages = [ctx.new_page() for _ in range(3)]
-        for p in pages: p.goto(URL)
+        for p, av in zip(pages, ([1,4,0,1,0,1,0,0,0], [4,8,1,2,1,3,0,2,1], [2,2,3,5,3,0,4,3,4])):
+            p.goto(URL); p.evaluate(f"localStorage.setItem('krabbel_av','{av}')"); p.reload()
         host = pages[0]
         host.fill("input[placeholder='Je naam']", "Sanne")
         shot = lambda p, n: p.screenshot(path=os.path.join(A.screenshots, n))
@@ -249,6 +304,7 @@ with sync_playwright() as pw:
             host.wait_for_function("document.body.innerText.includes('Het woord was')", timeout=5000)
             host.click("text=" + ("Naar de uitslag" if t == 2 else "Volgende beurt"))
         pages[1].wait_for_function("document.body.innerText.includes('De uitslag')", timeout=5000)
+        time.sleep(2.5)
         shot(pages[1], "5-uitslag.png")
         ctx.close()
     b.close()

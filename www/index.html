@@ -3,70 +3,160 @@
 <head>
 <meta charset="utf-8">
 <title>Krabbel</title>
+<meta name="description" content="Krabbel: tekenen en raden met vrienden. Maak je eigen avatar, deel de kamercode en speel op je eigen telefoon of samen op één telefoon.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0f0b1a">
+<meta name="theme-color" content="#FFF6E6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Krabbel">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-@font-face{font-family:"Bricolage Grotesque";font-weight:400 600;font-display:swap;src:url(fonts/bricolage-regular.ttf) format("truetype")}
-@font-face{font-family:"Bricolage Grotesque";font-weight:700 900;font-display:swap;src:url(fonts/bricolage-bold.ttf) format("truetype")}
-:root{--bg:#0f0b1a;--card:#1c1530;--field:#120d22;--ink:#f6f1ff;--mut:#a79fc2;--pink:#ff3d8b;--lime:#c6ff3d;--line:#33284f;color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* ===== Huisstijl Krabbel =====
+   Papier met stippen, dikke inktlijnen, stiftkleuren.
+   Koppen: Erica One · Tekst: Outfit · Accenten: handschrift. */
+@font-face{font-family:"Erica One";src:url(fonts/erica-one.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Outfit";font-weight:400 600;src:url(fonts/outfit-regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Outfit";font-weight:700 900;src:url(fonts/outfit-bold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Krabbelhand";src:url(fonts/hand.ttf) format("truetype");font-display:swap}
+:root{
+  --paper:#FFF6E6;--dots:#EADBC0;--card:#FFFDF8;--ink:#1D1B1A;--mut:#6B6257;--rule:#E6D6B9;
+  --tomato:#EF4B2A;--sun:#FFC531;--sky:#3FA7F5;--mint:#22C39B;--grape:#8C6CF2;--pink:#FF7EB9;
+  --sun-soft:#FFE7A0;--sky-soft:#D3ECFF;--mint-soft:#CDF3E7;--pink-soft:#FFE1EF;--tomato-soft:#FFD9CE;
+  --disp:"Erica One","Arial Black",system-ui,sans-serif;--body:"Outfit",system-ui,-apple-system,sans-serif;--hand:"Krabbelhand","Comic Sans MS",cursive;
+  --line:3px solid var(--ink);color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior:none}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Bricolage Grotesque",system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);-webkit-user-select:none;user-select:none}
+body{margin:0;color:var(--ink);font:500 17px/1.45 var(--body);background:var(--paper) radial-gradient(var(--dots) 1.3px,transparent 1.7px) 0 0/22px 22px;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);-webkit-user-select:none;user-select:none;overflow-x:clip}
 input{-webkit-user-select:text;user-select:text}
-main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
-h1{font-weight:800;font-size:44px;line-height:1;margin:0 0 6px;letter-spacing:-1px}
-h2{font-size:20px;margin:0 0 6px;font-weight:800}
-.tag{display:inline-block;background:var(--lime);color:#111;font-weight:800;padding:3px 10px;transform:rotate(-2deg);border-radius:6px;font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
-input{width:100%;background:var(--field);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:17px;margin-top:8px}
-button{font:800 17px "Bricolage Grotesque",system-ui,-apple-system,sans-serif}
-.btn{width:100%;border:0;border-radius:14px;padding:14px;background:var(--pink);color:#fff;cursor:pointer;margin-top:10px}
-.btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.btn:disabled{opacity:.4;cursor:default}
-.opt{display:block;width:100%;text-align:left;background:var(--field);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
-.opt.sel{border-color:var(--lime);background:#24331a}
-.opt:disabled{opacity:.5}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chips .opt{width:auto;margin:0;padding:8px 14px}
-.quote{font-size:28px;font-weight:800;line-height:1.2;margin:10px 0;word-break:break-word}
-.blanks{font-size:30px;font-weight:800;letter-spacing:2px;margin:6px 0;word-break:break-word}
+main{max-width:520px;margin:0 auto;padding:14px 16px 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Logo */
+.brand{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;column-gap:8px;margin:6px 2px 4px}
+.logo{position:relative;font:400 46px/1 var(--disp);letter-spacing:.5px;color:var(--ink);text-shadow:3px 3px 0 var(--sun);margin:0}
+.logo svg{position:absolute;left:-2px;right:-6px;bottom:-14px;width:calc(100% + 8px);height:18px}
+.tagline{font:400 21px/1 var(--hand);color:var(--tomato);transform:rotate(-5deg);margin:0 0 6px auto;white-space:nowrap}
+body.ingame .logo{font-size:30px;text-shadow:2px 2px 0 var(--sun)}
+body.ingame .logo svg{bottom:-10px;height:12px}
+body.ingame .tagline{display:none}
+
+/* Bouwstenen */
+h2{font:400 22px/1.15 var(--disp);margin:0 0 8px;letter-spacing:.2px}
+p{margin:6px 0}
+.card{background:var(--card);border:var(--line);border-radius:20px;box-shadow:5px 6px 0 var(--ink);padding:16px 16px 18px;margin:20px 0}
+.card.sun{background:var(--sun-soft)}.card.sky{background:var(--sky-soft)}.card.mint{background:var(--mint-soft)}.card.pink{background:var(--pink-soft)}.card.tomato{background:var(--tomato-soft)}
 .mut{color:var(--mut);font-size:15px}
-.code{font-size:40px;font-weight:800;letter-spacing:6px;color:var(--lime)}
-.good{color:var(--lime)}.bad{color:var(--pink)}
-.title{font-size:22px;font-weight:800;color:var(--pink)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.acts{display:flex;gap:6px;flex-shrink:0}
-.mini{background:var(--field);color:var(--mut);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:13px;cursor:pointer}
-.timer{font-weight:800;font-size:22px;color:var(--lime)}
-.wrap{position:relative}
-canvas{display:block;width:100%;height:auto;background:#fff;border-radius:14px;touch-action:none;margin:8px 0}
-.veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(15,11,26,.92);border-radius:14px;color:var(--mut)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
-.sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);padding:0;cursor:pointer}
-.sw.sel{border-color:var(--lime)}
-.tb{background:var(--field);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;cursor:pointer}
-.tb.sel{border-color:var(--lime)}
-.feed{max-height:150px;overflow:auto;font-size:16px}
-.feed div{padding:2px 0}
+.hand{font:400 22px/1.2 var(--hand)}
+input{width:100%;background:#fff;color:var(--ink);border:var(--line);border-radius:14px;padding:12px 14px;font:600 17px var(--body);margin-top:10px}
+input::placeholder{color:#9C9283}
+input:focus{outline:4px solid var(--sun);outline-offset:1px}
+button{font-family:var(--body);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+.btn{display:block;width:100%;border:var(--line);border-radius:16px;padding:13px 16px;background:var(--tomato);color:#fff;font:800 18px var(--body);box-shadow:0 5px 0 var(--ink);margin-top:14px;transition:transform .06s,box-shadow .06s}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.mint{background:var(--mint);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:11px 13px;margin:9px 0;box-shadow:0 3px 0 var(--ink);font:600 16px var(--body)}
+.opt.sel{background:var(--sun-soft)}
+.opt:disabled{opacity:.55}
+.opt .t{font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips .opt{width:auto;margin:0;padding:7px 16px;font-weight:800}
+.pack{border-left:12px solid var(--pc,var(--sky))}
+.pack .lock{display:inline-block;margin-top:4px;font-weight:800;color:var(--tomato)}
+.mini{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 9px;font:700 13px var(--body);box-shadow:0 2px 0 var(--ink)}
+.mini:active{transform:translateY(2px);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;padding:9px 0;border-bottom:2px dashed var(--rule)}
+.row:last-child{border-bottom:0}
+.who{display:flex;align-items:center;gap:10px;flex:1 1 150px}
+.who .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.av{display:inline-block;flex:none;line-height:0;border-radius:50%}
+.av svg{width:100%;height:100%;display:block}
+button.av{padding:0;border:0;background:none}
+.sticker{display:inline-block;font:800 13px var(--body);background:var(--mint);border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px;transform:rotate(-3deg)}
 .foot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-#err{color:var(--pink);min-height:1.2em;font-size:15px}
+#err{color:var(--tomato);font-weight:800;min-height:1.3em;font-size:15px;margin-top:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px 3px 4px;font:800 14px var(--body)}
+.chip.plain{padding:3px 12px}
 </style>
 </head>
 <body>
-<main><h1>Krabbel</h1><span class="tag">teken of verlies</span><div id="err"></div><div id="app"></div></main>
+<style>
+/* Speler maken */
+.me{display:flex;gap:14px;align-items:center}
+.me .av{box-shadow:4px 4px 0 var(--ink)}
+.me .side{flex:1}
+.editor .big{display:flex;justify-content:center;align-items:center;gap:16px;margin:6px 0 12px}
+.editor .big .av{box-shadow:5px 6px 0 var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;scroll-snap-align:start;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;font:800 15px var(--body);box-shadow:0 3px 0 var(--ink)}
+.tabs button.sel{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:8px 4px 6px;box-shadow:0 3px 0 var(--ink);font:700 12px var(--body)}
+.tile.sel{background:var(--sun-soft);outline:3px solid var(--tomato);outline-offset:1px}
+.tile .av{width:100%;max-width:64px;aspect-ratio:1}
+.tile .sw0{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);margin:6px 0}
+</style>
+<style>
+/* Lobby en spel */
+.codebox{text-align:center}
+.code{display:inline-block;font:400 54px/1 var(--disp);letter-spacing:8px;background:var(--sun);border:var(--line);border-radius:16px;padding:8px 10px 10px 18px;transform:rotate(-2deg);box-shadow:4px 5px 0 var(--ink);margin:6px 0 10px}
+.quote{font:400 34px/1.1 var(--disp);margin:8px 0;word-break:break-word}
+.blanks{font:800 30px/1.2 var(--body);letter-spacing:3px;margin:6px 0;word-break:break-word}
+.timer{font:400 20px/1 var(--disp);background:var(--sun);border:var(--line);border-radius:999px;min-width:66px;text-align:center;padding:6px 10px 5px}
+.timer.low{background:var(--tomato);color:#fff}
+.bar{height:12px;border:2.5px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:100%;background:var(--mint);transition:width .25s linear}
+.bar.low i{background:var(--tomato)}
+.drawer{display:flex;gap:12px;align-items:center}
+.wrap{position:relative;margin:16px 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fff;border:var(--line);border-radius:18px;box-shadow:5px 6px 0 var(--ink);touch-action:none}
+.veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(255,246,230,.95);border:var(--line);border-radius:18px;font-weight:700}
+.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);padding:0;transition:transform .08s}
+.sw.sel{outline:4px solid var(--sun);outline-offset:1px;transform:scale(1.12)}
+.tb{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px;font:700 15px var(--body);box-shadow:0 3px 0 var(--ink)}
+.tb.sel{background:var(--sun)}
+.feed{max-height:170px;overflow:auto}
+.msg{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:16px}
+.msg b{font-weight:800}
+.msg.ok{color:#0B7F62;font-weight:700}
+.guess .opt{display:flex;align-items:center;gap:10px}
+.handoff{text-align:center}
+.handoff .av{box-shadow:5px 6px 0 var(--ink);margin:6px 0 4px}
+.res{display:flex;gap:14px;align-items:center}
+.res .rank{font:400 26px/1 var(--disp);min-width:26px;text-align:center}
+.res .title{font:400 22px/1.1 var(--disp);color:var(--tomato);margin:2px 0}
+.res.first{background:var(--sun-soft)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-16px;width:10px;height:16px;border:2px solid var(--ink);border-radius:3px;animation:fall 1.3s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+</style>
+<main>
+  <header class="brand">
+    <h1 class="logo">Krabbel<svg viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C28 2 46 19 72 10 S118 3 146 12 S192 18 217 6" fill="none" stroke="#EF4B2A" stroke-width="5" stroke-linecap="round"/></svg></h1>
+    <div class="tagline">teken of verlies!</div>
+  </header>
+  <div id="err" role="status"></div>
+  <div id="app"></div>
+</main>
 <script src="config.js"></script>
 <script src="packs.js"></script>
+<script src="avatar.js"></script>
 <script src="peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s)"></script>
 <script>
 (async()=>{
 // ---------- Basis ----------
 const CFG=window.KRABBEL_CONFIG||{};
+const AV=window.KrabbelAvatar;
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const plug=n=>(CAP&&CAP.Plugins&&CAP.Plugins[n])||null;
 const app=document.getElementById('app'),errEl=document.getElementById('err');
@@ -76,9 +166,25 @@ const h=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;i
 const btn=(x,fn,c,dis)=>{const b=h('button',x,'btn '+(c||''));b.disabled=!!dis;b.onclick=fn;return b};
 const mini=(x,fn)=>{const b=h('button',x,'mini');b.onclick=fn;return b};
 const card=(...k)=>{const c=h('div',null,'card');c.append(...k);return c};
+const tcard=(cls,...k)=>{const c=card(...k);c.classList.add(cls);return c};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rid=()=>Math.random().toString(36).slice(2,10);
 const say=m=>{errEl.textContent=m||''};
+
+// ---------- Avatars ----------
+// De SVG wordt alleen uit gecontroleerde getallen opgebouwd, dus innerHTML is hier veilig.
+function avEl(av,size,tag){
+  const s=h(tag||'span',null,'av');s.style.width=s.style.height=size+'px';
+  s.innerHTML=AV.svg(AV.sanitize(av)||[0,1,0,0,0,0,0,0,0]);return s;
+}
+const loadAv=()=>{try{return AV.sanitize(JSON.parse(ls.get('krabbel_av')||'null'))}catch(e){return null}};
+let myAv=loadAv();if(!myAv){myAv=AV.random();ls.set('krabbel_av',JSON.stringify(myAv))}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=h('div',null,'confetti'),cols=['#EF4B2A','#FFC531','#3FA7F5','#22C39B','#8C6CF2','#FF7EB9'];
+  for(let i=0;i<26;i++){const c=h('i');c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*.35)+'s';c.style.animationDuration=(1+Math.random()*.7)+'s';box.append(c)}
+  document.body.append(box);setTimeout(()=>box.remove(),2300);
+}
 
 // ---------- Native extra's (werken ook gewoon in de browser) ----------
 function buzz(kind){
@@ -95,10 +201,10 @@ async function keepAwake(){
 }
 document.addEventListener('visibilitychange',()=>{if(code&&document.visibilityState==='visible')keepAwake()});
 async function shareCode(){
-  const text='Doe mee met Krabbel! Kamercode: '+code;
+  const text='Doe mee met Krabbel! Kamercode: '+code+(location.protocol.startsWith('http')?'\n'+location.origin+location.pathname:'');
   try{const S=plug('Share');if(S){await S.share({title:'Krabbel',text});return}
     if(navigator.share){await navigator.share({title:'Krabbel',text});return}}catch(e){return}
-  try{await navigator.clipboard.writeText(code);say('Code gekopieerd.')}catch(e){say('Kamercode: '+code)}
+  try{await navigator.clipboard.writeText(text);say('Uitnodiging gekopieerd.')}catch(e){say('Kamercode: '+code)}
 }
 async function saveDrawing(){
   try{
@@ -114,6 +220,7 @@ async function saveDrawing(){
 
 // ---------- Woorden ----------
 const PACKS=window.KRABBEL_PACKS||{normaal:{name:'Normaal',desc:'',words:['kat','hond','huis','fiets','zon','boom','pizza','auto'],premium:false}};
+const PACKCOL={normaal:'var(--sky)',pittig:'var(--tomato)',plus18:'var(--grape)'};
 const POOL=[];for(const k in PACKS)(PACKS[k].words||[]).forEach(w=>{w=String(w).trim();if(w)POOL.push({k,w})});
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[];for(let j=0;j<=n;j++)p[j]=j;
@@ -215,7 +322,7 @@ function guestWrite(conn,m){
     if(conn.pid&&conn.pid!==id)return;
     conn.pid=id;
     const name=String((m.d&&m.d.name)||'').slice(0,20);
-    m.d={name:rude(name)||!name.trim()?'Speler':name};
+    m.op='set';m.d={name:rude(name)||!name.trim()?'Speler':name,av:AV.sanitize(m.d&&m.d.av)||AV.random()};
   }else{
     if(!conn.pid||banned.includes(conn.pid))return;
     if((coll==='solved'||coll==='guesses')&&(!m.d||m.d.voter!==conn.pid))return;
@@ -258,7 +365,9 @@ const errMsg=e=>e&&(e.type==='peer-unavailable'||e.type==='timeout')?'Kamer niet
   e&&e.type==='network'?'Geen internet. Probeer opnieuw, of speel op één telefoon.':'Dat lukte niet: '+((e&&(e.type||e.message))||e);
 
 // ---------- Spelstatus ----------
-const nm=id=>(players.find(p=>p.id===id)||{}).name||'Iemand';
+const pl=id=>players.find(p=>p.id===id)||{};
+const nm=id=>pl(id).name||'Iemand';
+const avOf=id=>pl(id).av;
 const gk=t=>(room.game||0)+'.'+t;
 const curKey=()=>room?gk(room.turn):'';
 const drawerId=()=>room&&room.order?room.order[room.turn]:null;
@@ -267,7 +376,7 @@ const turnSolved=()=>solved.filter(s=>s.g===curKey()).sort((a,b)=>a.at-b.at);
 const iSolved=()=>turnSolved().some(s=>s.voter===me.id);
 const blocked=new Set();
 function scores(){
-  const T={};players.forEach(p=>T[p.id]={id:p.id,name:p.name,gp:0,dp:0,hits:0,dh:0});
+  const T={};players.forEach(p=>T[p.id]={id:p.id,name:p.name,av:p.av,gp:0,dp:0,hits:0,dh:0});
   solved.filter(s=>String(s.g).startsWith((room.game||0)+'.')).forEach(s=>{
     if(T[s.voter]){T[s.voter].gp+=s.pts;T[s.voter].hits++}
     if(T[s.drawer]){T[s.drawer].dp+=25;T[s.drawer].dh++}});
@@ -280,8 +389,8 @@ const TITLES=[['Picasso',p=>p.dh*1000+p.dp,'Iedereen snapte meteen wat je tekend
  ['Slak',p=>-p.gp,'Je zat er vaak naast of was gewoon te laat. Heb je wel op het scherm gekeken?',(p,T)=>p.gp<maxOf(T,x=>x.gp)]];
 
 // ---------- Tekenen ----------
-const W=800,H=600,COLORS=['#111111','#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#8d6e63'];
-const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+const W=800,H=600,COLORS=['#1D1B1A','#EF4B2A','#FF8A1F','#FFC531','#22C39B','#3FA7F5','#8C6CF2','#FF7EB9','#8A5A3B'];
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.setAttribute('aria-label','Tekenvel');
 const cx=cv.getContext('2d');cx.lineCap='round';cx.lineJoin='round';
 let colour=COLORS[0],width=8,pen=null,flushT=null,pending={},lastKey=null,localStart=Date.now(),els=null,viewKey=null,revealedKey=null;
 function clearCanvas(){cx.fillStyle='#fff';cx.fillRect(0,0,W,H)}
@@ -344,14 +453,54 @@ function kick(id){
   guests.filter(c=>c.pid===id).forEach(c=>setTimeout(()=>{try{c.close()}catch(e){}},400));
 }
 function playerRow(p){
-  const r=h('div',null,'row'),acts=h('span',null,'acts');
-  r.append(h('span',p.name+(!room.local&&p.id===room.host?' (host)':'')+(p.id===me.id?' (jij)':'')+(blocked.has(p.id)?' · geblokkeerd':'')));
-  if(room.local){if(room.phase==='lobby')acts.append(mini('Weg',()=>db.doc(rp()+'/players/'+p.id).delete()))}
-  else if(p.id!==me.id){
+  const r=h('div',null,'row'),who=h('div',null,'who'),acts=h('span',null,'acts');
+  const label=p.name+(!room.local&&p.id===room.host?' (host)':'')+(p.id===me.id?' (jij)':'')+(blocked.has(p.id)?' · geblokkeerd':'');
+  if(room.local&&room.phase==='lobby'){const a=avEl(p.av,44,'button');a.setAttribute('aria-label','Avatar van '+p.name+' aanpassen');a.onclick=()=>avatarEditor(p.id);who.append(a)}
+  else who.append(avEl(p.av,44));
+  who.append(h('span',label,'nm'));
+  r.append(who);
+  if(room.local){if(room.phase==='lobby')acts.append(mini('Avatar',()=>avatarEditor(p.id)),mini('Weg',()=>db.doc(rp()+'/players/'+p.id).delete()))}
+  else if(p.id===me.id){if(room.phase==='lobby')acts.append(mini('Pas aan',()=>avatarEditor(me.id)))}
+  else{
     acts.append(mini(blocked.has(p.id)?'Deblokkeer':'Blokkeer',()=>toggleBlock(p.id)),mini('Meld',()=>report(p)));
     if(room.host===me.id)acts.append(mini('Verwijder',()=>kick(p.id)));
   }
   r.append(acts);return r;
+}
+
+// ---------- Avatar maken ----------
+let ed=null; // {av, cat, target}
+function avatarEditor(target){
+  const cur=target==null?myAv:(pl(target).av||AV.random());
+  ed={av:(AV.sanitize(cur)||AV.random()).slice(),cat:ed&&ed.target===target?ed.cat:1,target};
+  editorView();
+}
+function editorView(){
+  say('');document.body.classList.remove('ingame');
+  const A=AV.CATS,cat=A[ed.cat];
+  const who=ed.target==null||ed.target===me.id?'Jouw speler':nm(ed.target);
+  const big=h('div',null,'big');big.append(avEl(ed.av,132));
+  const dice=mini('Dobbel!',()=>{ed.av=AV.random();editorView()});dice.setAttribute('aria-label','Willekeurige avatar');big.append(dice);
+  const tabs=h('div',null,'tabs');
+  A.forEach((c,i)=>{const b=h('button',c.label,i===ed.cat?'sel':'');b.onclick=()=>{ed.cat=i;editorView()};tabs.append(b)});
+  const grid=h('div',null,'grid');
+  for(let i=0;i<cat.n;i++){
+    const t=h('button',null,'tile'+(ed.av[ed.cat]===i?' sel':''));t.setAttribute('aria-pressed',ed.av[ed.cat]===i?'true':'false');
+    if(cat.colors){const sw=h('span',null,'sw0');sw.style.background=cat.colors[i];t.append(sw)}
+    else{const a=ed.av.slice();a[ed.cat]=i;t.append(avEl(a,64))}
+    t.append(h('span',cat.names[i]));
+    t.onclick=()=>{ed.av[ed.cat]=i;editorView()};
+    grid.append(t);
+  }
+  const done=()=>{
+    const av=AV.sanitize(ed.av),t=ed.target;
+    if(t==null||t===me.id){myAv=av;ls.set('krabbel_av',JSON.stringify(av));if(room&&!room.local)db.doc(rp()+'/players/'+me.id).set({name:nm(me.id),av})}
+    else if(room&&room.local)db.doc(rp()+'/players/'+t).set({name:nm(t),av});
+    ed=null;if(room)render();else joinView();
+  };
+  const sel=tabs.querySelector('.sel');
+  app.replaceChildren(tcard('editor',h('h2',who),big,tabs,grid,btn('Klaar',done,'mint'),btn('Annuleer',()=>{ed=null;if(room)render();else joinView()},'alt')));
+  if(sel)sel.scrollIntoView({inline:'center',block:'nearest'});
 }
 
 // ---------- Schermen ----------
@@ -360,9 +509,9 @@ function packChips(){
   const d=h('div');
   for(const k in PACKS){
     const p=PACKS[k],un=packUnlocked(k),on=un&&cfg.packs.includes(k);
-    const b=h('button',null,'opt'+(on?' sel':''));
-    b.append(h('div',p.name+' · '+p.words.length+' woorden'),h('div',p.desc||'','mut'));
-    if(!un)b.append(h('div',NATIVE?'Ontgrendel'+(price(k)?' voor '+price(k):''):'Alleen in de app','good'));
+    const b=h('button',null,'opt pack'+(on?' sel':''));b.style.setProperty('--pc',PACKCOL[k]||'var(--sky)');
+    b.append(h('div',p.name+' · '+p.words.length+' woorden','t'),h('div',p.desc||'','mut'));
+    if(!un)b.append(h('div',NATIVE?'Ontgrendel'+(price(k)?' voor '+price(k):''):'Alleen in de app','lock'));
     b.onclick=()=>{if(!un){buy(k);return}cfg.packs=on?cfg.packs.filter(x=>x!==k):cfg.packs.concat(k);render()};
     d.append(b);
   }
@@ -376,13 +525,18 @@ function footer(){
   return f;
 }
 function joinView(){
-  room=null;
-  const name=h('input');name.placeholder='Je naam';name.maxLength=20;name.value=ls.get('krabbel_name')||'';
-  const cd=h('input');cd.placeholder='Kamercode (4 letters)';cd.maxLength=4;cd.style.textTransform='uppercase';cd.autocapitalize='characters';
+  room=null;document.body.classList.remove('ingame');
+  const name=h('input');name.placeholder='Je naam';name.maxLength=20;name.value=ls.get('krabbel_name')||'';name.autocomplete='nickname';
+  name.oninput=()=>ls.set('krabbel_name',name.value.trim());
+  const cd=h('input');cd.placeholder='Kamercode (4 letters)';cd.maxLength=4;cd.style.textTransform='uppercase';cd.autocapitalize='characters';cd.autocomplete='off';
+  const a=avEl(myAv,92,'button');a.setAttribute('aria-label','Avatar aanpassen');a.onclick=()=>avatarEditor(null);
+  const side=h('div',null,'side');side.append(h('h2','Jouw speler'),name);
+  const me1=h('div',null,'me');me1.append(a,side);
   app.replaceChildren(
-    card(h('h2','Doe mee'),name,cd,btn('Meedoen',()=>enter(name.value,cd.value,false))),
-    card(h('h2','Of begin zelf'),h('p','Jij wordt de host. De rest doet mee met jouw kamercode op hun eigen telefoon.','mut'),btn('Nieuw spel starten',()=>enter(name.value,'',true),'alt')),
-    card(h('h2','Op één telefoon'),h('p','Geen internet nodig. Geef de telefoon door aan wie tekent, de rest roept hun gok.','mut'),btn('Speel op deze telefoon',startLocal,'alt')),
+    tcard('sun',me1,btn('Maak je avatar',()=>avatarEditor(null),'alt')),
+    card(h('h2','Doe mee'),h('p','Heeft iemand een kamercode? Vul hem hier in.','mut'),cd,btn('Meedoen',()=>enter(name.value,cd.value,false))),
+    tcard('sky',h('h2','Of begin zelf'),h('p','Jij wordt de host. De rest doet mee met jouw kamercode op hun eigen telefoon.','mut'),btn('Nieuw spel starten',()=>enter(name.value,'',true),'sun')),
+    tcard('mint',h('h2','Op één telefoon'),h('p','Geen internet nodig. Geef de telefoon door aan wie tekent, de rest roept hun gok.','mut'),btn('Speel op deze telefoon',startLocal,'alt')),
     footer());
 }
 function infoView(){
@@ -390,7 +544,7 @@ function infoView(){
   app.replaceChildren(card(h('h2','Over Krabbel'),
     h('p','Krabbel is een teken- en raadspel voor vrienden. Speel samen op je eigen telefoons met een kamercode, of samen op één telefoon.','mut'),
     h('h2','Privacy'),
-    h('p','Krabbel heeft geen accounts en bewaart niets op een eigen server. Je naam, tekeningen en gokken gaan alleen naar de andere spelers in je kamer en verdwijnen als het spel stopt. Om spelers met elkaar te verbinden gebruikt de app de PeerJS-verbindingsdienst, die daarvoor tijdelijk je IP-adres ziet.','mut'),
+    h('p','Krabbel heeft geen accounts en bewaart niets op een eigen server. Je naam, avatar, tekeningen en gokken gaan alleen naar de andere spelers in je kamer en verdwijnen als het spel stopt. Om spelers met elkaar te verbinden gebruikt de app de PeerJS-verbindingsdienst, die daarvoor tijdelijk je IP-adres ziet.','mut'),
     h('h2','Melden en contact'),
     h('p','Zie je iets ongepasts? Tik op Meld bij die speler, of mail naar '+(CFG.contactEmail||'')+'. We bekijken meldingen binnen 24 uur. Met Blokkeer zie je de gokken en tekeningen van iemand niet meer, en de host kan spelers verwijderen.','mut'),
     btn('Terug',joinView,'alt')));
@@ -408,8 +562,16 @@ async function enter(name,c,create){
   ls.set('krabbel_name',name);say('Verbinden…');
   try{
     code=await connect(create,c);if(!code){return}
-    subscribe();db.doc(rp()+'/players/'+me.id).set({name:name.slice(0,20)});say('');keepAwake();
+    subscribe();db.doc(rp()+'/players/'+me.id).set({name:name.slice(0,20),av:myAv});say('');keepAwake();
+    if(!isHost)ensureJoined(name.slice(0,20),0);
   }catch(e){say(errMsg(e))}
+}
+// Komt de aanmelding niet aan (drukke verbinding, iedereen tegelijk), stuur hem dan opnieuw.
+function ensureJoined(name,tries){
+  setTimeout(()=>{
+    if(!room||isHost||tries>4||(room.banned||[]).includes(me.id)||players.some(p=>p.id===me.id))return;
+    db.doc(rp()+'/players/'+me.id).set({name,av:myAv});ensureJoined(name,tries+1);
+  },2000);
 }
 function startLocal(){
   say('');isHost=true;code='LOKAAL';
@@ -429,7 +591,7 @@ function submit(text){
   text=text.trim();if(!text||iSolved()||canDraw())return;
   const w=curWord();
   if(match(text,w)){
-    const pts=Math.max(10,Math.round(100*remaining()/room.dur));buzz('ok');
+    const pts=Math.max(10,Math.round(100*remaining()/room.dur));buzz('ok');confetti();
     db.doc(rp()+'/solved/'+curKey()+'_'+me.id).set({g:curKey(),voter:me.id,drawer:drawerId(),pts,at:Date.now()});
   }else{
     db.doc(rp()+'/guesses/'+rid()).set({g:curKey(),voter:me.id,text:text.slice(0,40),at:Date.now()});
@@ -437,48 +599,55 @@ function submit(text){
   }
 }
 function head(){
-  return h('div',room.local?'Op één telefoon':'Kamer '+code,'mut');
+  const t=h('div',null,'top');
+  if(room.local)t.append(h('span','Op één telefoon','chip plain'));
+  else{const c=h('span',null,'chip');c.append(avEl(myAv,26),h('span','Kamer '+code));t.append(c)}
+  return t;
 }
 function buildDraw(){
   els={};
   if(room.local&&revealedKey!==curKey()){
     els.handoff=true;
-    app.replaceChildren(head(),card(h('div','Beurt '+(room.turn+1)+' van '+room.order.length,'mut'),
-      h('div','Geef de telefoon aan','mut'),h('div',nm(drawerId()),'quote'),h('p','De rest kijkt even weg.','mut'),
-      btn('Ik ben '+nm(drawerId())+', laat het woord zien',()=>{revealedKey=curKey();localStart=Date.now();viewKey=null;buzz();render()})));
+    app.replaceChildren(head(),tcard('sun',h('div','Beurt '+(room.turn+1)+' van '+room.order.length,'mut')),
+      tcard('handoff',h('div','Geef de telefoon aan','mut'),avEl(avOf(drawerId()),120),h('div',nm(drawerId()),'quote'),h('p','De rest kijkt even weg.','hand'),
+        btn('Ik ben '+nm(drawerId())+', laat het woord zien',()=>{revealedKey=curKey();localStart=Date.now();viewKey=null;buzz();render()},'sun')));
     return;
   }
   const isD=room.local||drawerId()===me.id;
   els.turn=h('span',null,'mut');els.time=h('span',null,'timer');
-  const top=h('div',null,'row');top.append(els.turn,els.time);
-  const out=[top];
-  if(isD)out.push(card(h('div',room.local?nm(drawerId())+', teken dit woord':'Jij tekent! Het woord is','mut'),h('div',curWord(),'quote')));
-  else out.push(card(h('div',nm(drawerId())+' tekent. Raad het woord!','mut'),h('div',blanks(curWord()),'blanks')));
+  const top=h('div',null,'top');top.append(els.turn,els.time);
+  els.bar=h('div',null,'bar');els.bar.append(h('i'));
+  const out=[top,els.bar];
+  const dr=h('div',null,'drawer'),txt=h('div');
+  dr.append(avEl(avOf(drawerId()),56),txt);
+  if(isD){txt.append(h('div',room.local?nm(drawerId())+', teken dit woord':'Jij tekent! Het woord is','mut'),h('div',curWord(),'quote'));out.push(tcard('sun',dr))}
+  else{txt.append(h('div',nm(drawerId())+' tekent. Raad het woord!','mut'),h('div',blanks(curWord()),'blanks'));out.push(tcard('sky',dr))}
   const wrap=h('div',null,'wrap');wrap.append(cv);
   if(!isD&&blocked.has(drawerId()))wrap.append(h('div','Je hebt '+nm(drawerId())+' geblokkeerd. Je ziet deze tekening niet.','veil'));
   out.push(wrap);
   if(isD){
     const t=h('div',null,'tools');
-    COLORS.forEach(c=>{const b=h('button',null,'sw'+(c===colour?' sel':''));b.style.background=c;b.setAttribute('aria-label','Kleur');b.onclick=()=>{colour=c;t.querySelectorAll('.sw,.er').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};t.append(b)});
-    const er=h('button','Gum','tb er');er.onclick=()=>{colour='#ffffff';t.querySelectorAll('.sw,.er').forEach(x=>x.classList.remove('sel'));er.classList.add('sel')};t.append(er);
+    const pick=(b)=>{t.querySelectorAll('.sw,.er').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};
+    COLORS.forEach(c=>{const b=h('button',null,'sw'+(c===colour?' sel':''));b.style.background=c;b.setAttribute('aria-label','Kleur');b.onclick=()=>{colour=c;pick(b)};t.append(b)});
+    const er=h('button','Gum','tb er'+(colour==='#ffffff'?' sel':''));er.onclick=()=>{colour='#ffffff';pick(er)};t.append(er);
     [[4,'Dun'],[8,'Normaal'],[18,'Dik']].forEach(([w,l])=>{const b=h('button',l,'tb wd'+(w===width?' sel':''));b.onclick=()=>{width=w;t.querySelectorAll('.wd').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};t.append(b)});
     const cl=h('button','Wis alles','tb');cl.onclick=()=>{clearCanvas();if(!room.local)busSend({k:curKey(),t:'x'})};t.append(cl);
     out.push(t);
   }
   if(room.local){
-    const c=card(h('h2','Wie raadde het?'),h('p','De rest roept hun gok. Tik aan wie het goed had.','mut'));
+    const c=tcard('guess',h('h2','Wie raadde het?'),h('p','De rest roept hun gok. Tik aan wie het goed had.','mut'));
     els.gbtns={};
     players.filter(p=>p.id!==drawerId()).forEach(p=>{
-      const b=h('button',p.name,'opt');
-      b.onclick=()=>{if(turnSolved().some(s=>s.voter===p.id))return;buzz('ok');
+      const b=h('button',null,'opt');b.append(avEl(p.av,36),h('span',p.name,'t'));
+      b.onclick=()=>{if(turnSolved().some(s=>s.voter===p.id))return;buzz('ok');confetti();
         db.doc(rp()+'/solved/'+curKey()+'_'+p.id).set({g:curKey(),voter:p.id,drawer:drawerId(),pts:Math.max(10,Math.round(100*remaining()/room.dur)),at:Date.now()})};
       els.gbtns[p.id]=b;c.append(b)});
     c.append(btn('Niemand, stop de beurt',()=>setRoom({phase:'reveal'}),'alt'));
     out.push(c);
   }else if(!isD){
-    els.input=h('input');els.input.placeholder='Typ je gok…';els.input.maxLength=40;els.input.autocomplete='off';els.input.autocapitalize='off';
+    els.input=h('input');els.input.placeholder='Typ je gok…';els.input.maxLength=40;els.input.autocomplete='off';els.input.autocapitalize='off';els.input.enterKeyHint='send';
     els.input.onkeydown=e=>{if(e.key==='Enter'){const v=els.input.value;els.input.value='';submit(v)}};
-    els.hint=h('div',null,'bad');
+    els.hint=h('div',null,'hand');els.hint.style.color='var(--tomato)';
     const blk=h('div',null,'foot');blk.append(mini(blocked.has(drawerId())?'Deblokkeer tekenaar':'Blokkeer tekenaar',()=>toggleBlock(drawerId())),mini('Meld tekenaar',()=>report({id:drawerId(),name:nm(drawerId())})));
     out.push(card(els.input,els.hint,btn('Gok',()=>{const v=els.input.value;els.input.value='';submit(v)}),blk));
   }
@@ -487,25 +656,33 @@ function buildDraw(){
   app.replaceChildren(head(),...out);
   updateDraw();
 }
+function tick(){
+  if(!els||els.handoff||!els.time)return;
+  const r=remaining(),low=r<=10;
+  els.time.textContent=Math.ceil(r)+'s';els.time.classList.toggle('low',low);
+  els.bar.firstChild.style.width=Math.max(0,100*r/room.dur)+'%';els.bar.classList.toggle('low',low);
+}
 function updateDraw(){
   if(!els||els.handoff)return;
   els.turn.textContent='Beurt '+(room.turn+1)+' van '+room.order.length;
-  els.time.textContent=Math.ceil(remaining())+'s';
+  tick();
   const ev=[];
-  guesses.filter(g=>g.g===curKey()&&!blocked.has(g.voter)).forEach(g=>ev.push({at:g.at,t:nm(g.voter)+': '+clean(g.text)}));
-  turnSolved().forEach(s=>ev.push({at:s.at,t:nm(s.voter)+' heeft het geraden! (+'+s.pts+')',ok:true}));
-  els.feed.replaceChildren(...ev.sort((a,b)=>a.at-b.at).map(e=>h('div',e.t,e.ok?'good':'')));
+  guesses.filter(g=>g.g===curKey()&&!blocked.has(g.voter)).forEach(g=>ev.push({at:g.at,id:g.voter,t:': '+clean(g.text)}));
+  turnSolved().forEach(s=>ev.push({at:s.at,id:s.voter,t:' heeft het geraden! (+'+s.pts+')',ok:true}));
+  els.feed.replaceChildren(...ev.sort((a,b)=>a.at-b.at).map(e=>{const m=h('div',null,'msg'+(e.ok?' ok':''));const tx=h('span');tx.append(h('b',nm(e.id)),document.createTextNode(e.t));m.append(avEl(avOf(e.id),26),tx);return m}));
   els.feed.scrollTop=els.feed.scrollHeight;
   const others=players.filter(p=>p.id!==drawerId()).length;
   els.count.textContent=turnSolved().length+' van '+others+' geraden';
-  if(els.input){const s=iSolved();els.input.disabled=s;if(s)els.hint.textContent='Goed! Wacht op de rest.'}
+  if(els.input){const s=iSolved();els.input.disabled=s;if(s)els.hint.textContent='Goed zo! Wacht op de rest.'}
   if(els.gbtns)for(const id in els.gbtns){const s=turnSolved().some(x=>x.voter===id);els.gbtns[id].disabled=s;els.gbtns[id].classList.toggle('sel',s)}
 }
 function render(){
   if(!room)return;
+  if(ed)return; // de avatarmaker staat open; die tekent zichzelf
+  document.body.classList.toggle('ingame',room.phase!=='lobby');
   if(!isHost&&(room.banned||[]).includes(me.id)){
     els=null;viewKey=null;
-    app.replaceChildren(card(h('h2','Je bent uit het spel gehaald'),h('p','De host heeft je verwijderd uit deze kamer.','mut'),btn('Terug naar start',()=>location.reload(),'alt')));
+    app.replaceChildren(tcard('tomato',h('h2','Je bent uit het spel gehaald'),h('p','De host heeft je verwijderd uit deze kamer.','mut'),btn('Terug naar start',()=>location.reload(),'alt')));
     return;
   }
   syncTurn();
@@ -523,55 +700,63 @@ function render(){
     const l=h('div');players.forEach(p=>l.append(playerRow(p)));
     if(room.local){
       const t=h('input');t.id='pname';t.placeholder='Naam van een speler';t.maxLength=20;
-      const add=()=>{const x=t.value.trim();t.value='';if(!x)return;if(rude(x)){say('Kies een andere naam.');return}say('');db.doc(rp()+'/players/'+rid()).set({name:x})};
+      const add=()=>{const x=t.value.trim();t.value='';if(!x)return;if(rude(x)){say('Kies een andere naam.');return}say('');db.doc(rp()+'/players/'+rid()).set({name:x,av:AV.random()})};
       t.onkeydown=e=>{if(e.key==='Enter')add()};
       out.push(card(h('h2','Spelers ('+players.length+')'),l,t,btn('Speler toevoegen',add,'alt')));
     }else{
-      out.push(card(h('div','Kamercode','mut'),h('div',code,'code'),h('p','Laat de rest dit intypen in Krabbel.','mut'),btn('Deel de code',shareCode,'alt')),
-        card(h('h2','Spelers ('+players.length+')'),l));
+      const cb=tcard('sun',h('div','Kamercode','mut'),h('div',code,'code'),h('p','Laat de rest dit intypen in Krabbel.','mut'),btn('Deel de code',shareCode,'alt'));cb.classList.add('codebox');
+      out.push(cb,card(h('h2','Spelers ('+players.length+')'),l));
     }
     const t=h('input');t.id='cust';t.placeholder='Eigen woord om te tekenen';t.maxLength=30;
     const addW=()=>{const x=t.value.trim();t.value='';if(!x)return;if(rude(x)){say('Dat woord mag niet.');return}say('');db.doc(rp()+'/custom/'+rid()).set({w:x})};
     t.onkeydown=e=>{if(e.key==='Enter')addW()};
-    out.push(card(h('h2','Eigen woorden'),h('p',custom.length+' toegevoegd door de groep','mut'),t,btn('Toevoegen',addW,'alt')));
+    out.push(tcard('pink',h('h2','Eigen woorden'),h('p',custom.length+' toegevoegd door de groep','mut'),t,btn('Toevoegen',addW,'alt')));
     if(host){
       out.push(card(h('h2','Beurten per speler'),chips([[1,'1'],[2,'2'],[3,'3']],cfg.n,v=>cfg.n=v),
         h('h2','Woordpakketten'),packChips(),
         h('h2','Tijd per beurt'),chips([[45,'45 s'],[60,'60 s'],[90,'90 s']],cfg.dur,v=>cfg.dur=v)),
         btn('Start het spel',start,'',players.length<2||!cfg.packs.filter(packUnlocked).length));
       if(players.length<2)out.push(h('p','Je hebt minstens 2 spelers nodig.','mut'));
-    }else out.push(h('p','Wachten op de host…','mut'));
+    }else out.push(h('p','Wachten op de host…','hand'));
     if(room.local)out.push(btn('Stoppen',()=>location.reload(),'alt'));
   }else if(ph==='reveal'){
     const w=curWord(),ss=turnSolved();
     const wrap=h('div',null,'wrap');wrap.append(cv);
     if(!room.local&&drawerId()!==me.id&&blocked.has(drawerId()))wrap.append(h('div','Geblokkeerde tekening','veil'));
-    out.push(h('div','Beurt '+(room.turn+1)+' van '+room.order.length,'mut'),card(h('div','Het woord was','mut'),h('div',w,'quote')),wrap);
+    const dr=h('div',null,'drawer'),tx=h('div');tx.append(h('div','Het woord was','mut'),h('div',w,'quote'));dr.append(avEl(avOf(drawerId()),56),tx);
+    out.push(h('div','Beurt '+(room.turn+1)+' van '+room.order.length,'mut'),tcard('mint',dr),wrap);
     const save=h('div',null,'foot');save.append(mini('Bewaar of deel tekening',saveDrawing));out.push(save);
     const c=card(h('h2','Wie had het?'));
-    ss.forEach(s=>{const r=h('div',null,'row');r.append(h('span',nm(s.voter)),h('span','+'+s.pts,'good'));c.append(r)});
+    ss.forEach(s=>{const r=h('div',null,'row'),who=h('div',null,'who');who.append(avEl(avOf(s.voter),36),h('span',nm(s.voter),'nm'));r.append(who,h('span','+'+s.pts,'sticker'));c.append(r)});
     if(!ss.length)c.append(h('p','Niemand! '+nm(drawerId())+', dat was dus geen kunstwerk.','mut'));
     else c.append(h('p',nm(drawerId())+' krijgt +'+(25*ss.length)+' voor het tekenen.','mut'));
     out.push(c);
-    if(host){const last=room.turn+1>=room.order.length;out.push(btn(last?'Naar de uitslag':'Volgende beurt',()=>setRoom(last?{phase:'end'}:{phase:'draw',turn:room.turn+1})))}
-    else out.push(h('p','Wachten op de host…','mut'));
+    if(host){const last=room.turn+1>=room.order.length;out.push(btn(last?'Naar de uitslag':'Volgende beurt',()=>setRoom(last?{phase:'end'}:{phase:'draw',turn:room.turn+1}),'sun'))}
+    else out.push(h('p','Wachten op de host…','hand'));
     if(!room.local){const l=card(h('h2','Spelers'));players.forEach(p=>l.append(playerRow(p)));out.push(l)}
   }else if(ph==='end'){
     const T=scores(),got={};
     TITLES.forEach(([t,k,d,ok])=>{const c=T.filter(p=>!got[p.id]).sort((a,b)=>k(b)-k(a))[0];if(c&&T.length>1&&ok(c,T))got[c.id]={t,d}});
     out.push(h('h2','De uitslag'));
     T.forEach((p,i)=>{const g=got[p.id]||{t:'Meeloper',d:'Deed mee. Meer valt er niet over te zeggen.'};
-      out.push(card(h('div',(i+1)+'. '+p.name+' · '+p.total+' punten','mut'),h('div',i===0?'Winnaar · '+g.t:g.t,'title'),h('p',g.d)))});
-    if(host)out.push(btn('Nog een spel',()=>setRoom({phase:'lobby',turn:0})));
+      const r=h('div',null,'res'),tx=h('div');
+      tx.append(h('div',p.name+' · '+p.total+' punten','mut'),h('div',i===0?'Winnaar · '+g.t:g.t,'title'),h('p',g.d));
+      r.append(h('div',String(i+1),'rank'),avEl(p.av,i===0?76:60),tx);
+      const c=card(r);if(i===0)c.classList.add('sun');out.push(c)});
+    if(host)out.push(btn('Nog een spel',()=>setRoom({phase:'lobby',turn:0}),'sun'));
     out.push(btn('Terug naar start',()=>location.reload(),'alt'));
   }
   app.replaceChildren(...out);
   for(const id in keep){const el=document.getElementById(id);if(el)el.value=keep[id]}
   if(focusId){const el=document.getElementById(focusId);if(el)el.focus()}
 }
+let lastPhase=null;
 setInterval(()=>{
-  if(!room||room.phase!=='draw'||!els||els.handoff)return;
-  els.time.textContent=Math.ceil(remaining())+'s';
+  if(!room)return;
+  if(room.phase==='end'&&lastPhase!=='end'&&!ed)confetti();
+  lastPhase=room.phase;
+  if(room.phase!=='draw'||!els||els.handoff)return;
+  tick();
   if(room.host===me.id){
     const others=players.filter(p=>p.id!==drawerId()).length;
     const gone=!room.local&&!players.some(p=>p.id===drawerId());

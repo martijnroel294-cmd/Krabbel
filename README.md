@@ -5,6 +5,7 @@ Tekenen en raden met vrienden. Iedereen speelt op de eigen telefoon met een kame
 **Speel nu:** https://martijnroel294-cmd.github.io/Krabbel/
 Open de link op je telefoon en zet hem op je beginscherm (iPhone: Safari > Deel > Zet op beginscherm; Android: Chrome > App installeren).
 
+- Maak je eigen avatar: huid, haar, ogen, mond, bril, hoofddeksel, shirt en achtergrond.
 - Woordpakketten: Normaal (444), Pittig (326) en 18+ (310), plus eigen woorden. In de webversie zijn alle pakketten open; in de iPhone-app zijn Pittig en 18+ in-app-aankopen.
 - 1 tot 3 beurten per speler, 45 tot 90 seconden per beurt, punten en eindtitels.
 - Melden, blokkeren, spelers verwijderen en een scheldwoordfilter.

@@ -1,16 +1,29 @@
 {
   "name": "Krabbel",
   "short_name": "Krabbel",
-  "description": "Tekenen en raden met vrienden, ieder op de eigen telefoon.",
+  "description": "Tekenen en raden met vrienden. Maak je avatar en speel op je eigen telefoon of samen op één telefoon.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f0b1a",
-  "theme_color": "#0f0b1a",
+  "background_color": "#FFF6E6",
+  "theme_color": "#FFF6E6",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
